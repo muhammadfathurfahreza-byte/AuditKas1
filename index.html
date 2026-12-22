@@ -9,17 +9,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AuditKas" />
   <meta name="description" content="AuditKas — Aplikasi pencatat keuangan pribadi dark fintech yang terhubung ke Google Sheets & Bot Telegram." />
-
   <title>AuditKas — Keuangan Pribadi</title>
-
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <link rel="stylesheet" href="styles.css" />
 <style>
 .hero-balance{position:relative; overflow:hidden;}
@@ -36,8 +32,6 @@
 .hero-balance small, .hero-balance h1, .hero-balance .row{
   position:relative; z-index:2;
 }
-
-/* === SPLASH FOTO FATHUR - NO.1 === */
 .splash-photo-wrap{
   width:150px; height:150px;
   border-radius:50%;
@@ -54,8 +48,6 @@
 }
 @keyframes putarCahaya{ to{ transform: rotate(360deg); } }
 @keyframes zoomMasuk{ from{ transform: scale(0.3); opacity:0; } to{ transform: scale(1); opacity:1; } }
-
-/* === NO.1 - LOGO AUDITKAS BARU - TANPA KOTAK, UKURAN ASLI, FINAL === */
 .auditkas-brand{
   display:flex; align-items:center; gap:7px;
   position:relative; z-index:3;
@@ -97,7 +89,6 @@
 <body>
   <div class="desktop-aura desktop-aura--lime" aria-hidden="true"></div>
   <div class="desktop-aura desktop-aura--violet" aria-hidden="true"></div>
-
   <div id="splash" class="splash" aria-hidden="true">
     <div class="splash-photo-wrap">
       <img src="foto-fathur.jpg.jpeg" alt="Fathur" class="splash-photo" />
@@ -106,11 +97,9 @@
     <div class="splash__sub">KEUANGAN LEBIH CERDAS. HIDUP LEBIH TENANG.</div>
     <div class="splash__sub" style="margin-top:6px; opacity:.7;">by Fathur</div>
   </div>
-
   <div class="app-shell">
     <main id="app-content" class="app-content" aria-live="polite">
     </main>
-
     <nav class="bottom-nav" aria-label="Navigasi utama">
       <button type="button" class="nav-item is-active" data-tab="beranda" aria-label="Beranda">
         <span class="nav-icon" data-lucide="home"></span>
@@ -120,7 +109,6 @@
         <span class="nav-icon" data-lucide="arrows"></span>
         <span class="nav-label">Transaksi</span>
       </button>
-
       <div class="nav-fab-slot">
         <button type="button" id="fab-add" class="nav-fab" aria-label="Tambah transaksi baru">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
@@ -128,7 +116,6 @@
           </svg>
         </button>
       </div>
-
       <button type="button" class="nav-item" data-tab="anggaran" aria-label="Anggaran">
         <span class="nav-icon" data-lucide="pie"></span>
         <span class="nav-label">Anggaran</span>
@@ -139,22 +126,18 @@
       </button>
     </nav>
   </div>
-
   <div id="sheet-backdrop" class="sheet-backdrop" hidden>
     <div id="sheet-container" class="sheet-container" role="dialog" aria-modal="true">
       <div class="sheet-handle"></div>
       <div id="sheet-body" class="sheet-body"></div>
     </div>
   </div>
-
   <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
-
   <script src="app.js"></script>
   <script>
-  // === LOGO AUDITKAS FINAL - JALAN SEKALI AJA, GAK GANGGU ANIMASI ANGKA ===
+  // === LOGO AUDITKAS FINAL - PASANG TERUS, GAK MATI PAS SINKRON ===
   function pasangLogoAuditKas(){
     document.querySelectorAll('.hero-balance').forEach(function(card){
-      if(card.dataset.logoDone === '1') return;
       var semua = Array.from(card.querySelectorAll('*')).reverse();
       semua.forEach(function(el){
         if(el.classList.contains('auditkas-brand')) return;
@@ -166,10 +149,7 @@
           el.style.setProperty('visibility','hidden','important');
         }
       });
-      if(card.querySelector('.auditkas-brand')){
-        card.dataset.logoDone = '1';
-        return;
-      }
+      if(card.querySelector('.auditkas-brand')) return;
       var logo = document.createElement('div');
       logo.className = 'auditkas-brand';
       logo.innerHTML = '<div class="auditkas-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 27 L14 5 L19 5 L11 27 Z" fill="#C6F135"/><path d="M20 5 L25 5 L25 27 L20 27 Z" fill="#C6F135"/></svg></div><div class="auditkas-text"><div class="auditkas-name">Audit<b>Kas</b></div><div class="auditkas-sub">Keuangan Pribadi</div></div>';
@@ -182,20 +162,13 @@
       logo.style.boxShadow = 'none';
       logo.style.border = 'none';
       card.appendChild(logo);
-      card.dataset.logoDone = '1';
     });
   }
-  var sudahPasang = false;
-  var obs = new MutationObserver(function(){
-    if(sudahPasang){ obs.disconnect(); return; }
-    var card = document.querySelector('.hero-balance');
-    if(card && !card.querySelector('.auditkas-brand')){
-      sudahPasang = true;
-      setTimeout(function(){ pasangLogoAuditKas(); obs.disconnect(); }, 350);
-    }
-  });
+  // Observer jalan terus, gak pernah disconnect - ini kunci-nya biar gak balik ke logo lama pas Tes Koneksi
+  var obs = new MutationObserver(function(){ pasangLogoAuditKas(); });
   obs.observe(document.body, {childList:true, subtree:true});
-  setTimeout(function(){ if(!sudahPasang){ pasangLogoAuditKas(); obs.disconnect(); } }, 1200);
+  setInterval(pasangLogoAuditKas, 800);
+  setTimeout(pasangLogoAuditKas, 500);
 
   // === ANIMASI NOMINAL DARI 0 - FINAL, TUNGGU ANGKA DIEM DULU ===
   function animasiNominal(){
@@ -223,7 +196,6 @@
     h1.textContent = 'Rp0';
     requestAnimationFrame(jalan);
   }
-  // Tunggu sampai angka-nya DIEM 2x baru animasiin, biar gak ke-potong
   var nilaiTerakhir = '';
   var diemBerapaKali = 0;
   var cekNominal = setInterval(function(){
