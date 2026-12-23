@@ -825,25 +825,50 @@
     return 'malam';
   }
 
-  function renderCoinMascot() {
-    const mode = getCoinMode();
-    const eyes = mode === 'malam'
-      ? '<path d="M20 27q3 3 6 0M34 27q3 3 6 0" stroke="#3f6212" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-      : '<circle cx="23" cy="26" r="2.6" fill="#1a2e05"/><circle cx="37" cy="26" r="2.6" fill="#1a2e05"/>';
-    const mouth = mode === 'malam'
-      ? '<circle cx="30" cy="36" r="2.6" fill="none" stroke="#3f6212" stroke-width="2"/>'
-      : '<path d="M23 34q7 6 14 0" stroke="#3f6212" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-    const zzz = mode === 'malam' ? '<text x="46" y="12" font-size="11" font-weight="800" fill="#a78bfa">z</text>' : '';
-    return `<button type="button" class="coin-mascot coin-${mode}" data-action="coin-tap" aria-label="Maskot AuditKas">
-      <svg viewBox="0 0 60 60">
-        <path d="M14 32q-8 2-9 9" stroke="#a3e635" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <g class="coin-arm-r"><path d="M46 32q8-3 9-11" stroke="#a3e635" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="55" cy="19" r="3.4" fill="#c6f432"/></g>
-        <circle cx="30" cy="30" r="19" fill="#c6f432" stroke="#84cc16" stroke-width="3"/>
-        <circle cx="30" cy="30" r="14.5" fill="none" stroke="#84cc16" stroke-width="1.6" stroke-dasharray="3 3"/>
-        ${eyes}${mouth}
-        <text x="30" y="47" text-anchor="middle" font-size="8" font-weight="900" fill="#3f6212">Rp</text>
-        ${zzz}
-      </svg></button>`;
+   function renderCoinMascot() {
+    const jam = new Date().getHours();
+    const gaya =
+      jam >= 5 && jam < 11 ? 'pagi'
+      : jam >= 11 && jam < 15 ? 'siang'
+      : jam >= 15 && jam < 19 ? 'sore'
+      : jam >= 19 && jam < 23 ? 'malam'
+      : 'tidur';
+
+    const aksesoris = {
+      pagi: '<g class="coin-prop"><circle cx="98" cy="18" r="9" fill="#facc15"/><g stroke="#facc15" stroke-width="3" stroke-linecap="round"><path d="M98 2v5M98 29v5M82 18h5M109 18h5M87 7l3 3M106 26l3 3M109 7l-3 3M90 26l-3 3"/></g></g>',
+      siang: '<g class="coin-prop"><rect x="34" y="42" width="24" height="15" rx="7" fill="#111827"/><rect x="64" y="42" width="24" height="15" rx="7" fill="#111827"/><path d="M58 47h6M34 46l-9-5M88 46l9-5" stroke="#111827" stroke-width="4" stroke-linecap="round"/></g>',
+      sore: '<g class="coin-prop" fill="#fde68a"><path d="M98 8l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M16 22l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/></g>',
+      malam: '<g class="coin-prop"><path d="M38 24q24-24 48-6-20 2-24 12-14-2-24-6z" fill="#6366f1"/><circle cx="88" cy="17" r="7" fill="#e0e7ff"/><path d="M102 34l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#fde68a"/></g>',
+      tidur: '<g class="coin-prop"><path d="M38 24q24-24 48-6-20 2-24 12-14-2-24-6z" fill="#4338ca"/><circle cx="88" cy="17" r="7" fill="#e0e7ff"/><text x="94" y="42" font-size="15" font-weight="900" fill="#c7d2fe">Z</text><text x="104" y="30" font-size="11" font-weight="900" fill="#c7d2fe">z</text></g>'
+    }[gaya];
+
+    const mata = (gaya === 'malam' || gaya === 'tidur')
+      ? '<path d="M40 52q6 5 12 0M70 52q6 5 12 0" stroke="#365314" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      : gaya === 'siang' ? ''
+      : '<g class="coin-eye"><circle cx="46" cy="50" r="4.5" fill="#1a2e05"/><circle cx="76" cy="50" r="4.5" fill="#1a2e05"/></g>';
+
+    const mulut = gaya === 'tidur'
+      ? '<circle cx="61" cy="68" r="4" fill="none" stroke="#365314" stroke-width="3.5"/>'
+      : '<path d="M48 64q13 12 26 0" stroke="#365314" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+
+    return `
+      <div class="coin-mascot coin-${gaya}" aria-hidden="true">
+        <svg viewBox="0 0 122 132">
+          <g class="coin-leg coin-leg-l"><path d="M48 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="43" cy="121" rx="12" ry="6" fill="#fff"/><path d="M32 121h22" stroke="#84cc16" stroke-width="4"/></g>
+          <g class="coin-leg coin-leg-r"><path d="M74 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="79" cy="121" rx="12" ry="6" fill="#fff"/><path d="M68 121h22" stroke="#84cc16" stroke-width="4"/></g>
+          <path d="M24 72q-14 4-16 16" stroke="#65a30d" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <g class="coin-arm-wave"><path d="M98 68q15-6 17-22" stroke="#65a30d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="116" cy="43" r="6" fill="#d9f99d"/></g>
+          <circle cx="61" cy="62" r="43" fill="#d9f99d" stroke="#a3e635" stroke-width="7"/>
+          <circle cx="61" cy="62" r="34" fill="none" stroke="#84cc16" stroke-width="3" stroke-dasharray="3 6"/>
+          ${mata}
+          <circle cx="36" cy="62" r="6" fill="#fda4af" opacity=".8"/>
+          <circle cx="86" cy="62" r="6" fill="#fda4af" opacity=".8"/>
+          ${mulut}
+          <text x="61" y="92" text-anchor="middle" font-size="15" font-weight="900" fill="#4d7c0f">Rp</text>
+          ${aksesoris}
+        </svg>
+      </div>`;
+  }
   }
 
   const TIPS_HARIAN = [
