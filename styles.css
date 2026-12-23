@@ -2125,3 +2125,92 @@ body {
 @keyframes coinWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 @keyframes coinLeg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes coinProp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* ===== UNGU CERMIN GELAP - FINAL, TARUH PALING BAWAH ===== */
+:root{
+  --bg-root:#030008;
+  --bg-app:#05000d;
+  --bg-surface:#0d001c;
+  --bg-surface-2:#17002e;
+  --bg-surface-3:#2e0052;
+  --border-subtle:rgba(147,51,234,.45);
+  --border-glow-violet:rgba(167,139,250,.6);
+  --violet:#9333ea;
+  --violet-soft:#a78bfa;
+  --violet-deep:#4c0085;
+}
+
+body{ background:#030008; }
+
+.app-shell{
+  background:
+    radial-gradient(circle 1.4px at 14% 9%,#fff 98%,transparent),
+    radial-gradient(circle 1.2px at 82% 16%,#e9d5ff 98%,transparent),
+    radial-gradient(circle 1.3px at 38% 34%,#fde047 98%,transparent),
+    radial-gradient(circle 1.2px at 90% 52%,#fff 98%,transparent),
+    radial-gradient(circle 1.3px at 20% 68%,#e9d5ff 98%,transparent),
+    radial-gradient(circle 1.2px at 64% 84%,#fff 98%,transparent),
+    radial-gradient(circle 1.3px at 8% 92%,#fde047 98%,transparent),
+    linear-gradient(180deg,#05000d,#030008);
+}
+
+.card,
+.hero-balance,
+.hero-budget,
+.profile-hero,
+.profile-hero-v2,
+.profile-hero3,
+.tips-card,
+.periode-card{
+  border:2px solid #9333ea !important;
+  background:
+    radial-gradient(circle 1.4px at 12% 24%,#fff 98%,transparent),
+    radial-gradient(circle 1.2px at 80% 18%,#e9d5ff 98%,transparent),
+    radial-gradient(circle 1.3px at 36% 74%,#fde047 98%,transparent),
+    radial-gradient(circle 1.2px at 88% 66%,#fff 98%,transparent),
+    radial-gradient(circle 1.3px at 56% 36%,#e9d5ff 98%,transparent),
+    radial-gradient(ellipse 80% 34% at 50% 30%,rgba(233,213,255,.16),transparent 70%),
+    radial-gradient(ellipse 90% 45% at 65% 55%,rgba(0,0,0,.85),transparent 65%),
+    linear-gradient(115deg,#05000d 0%,#17002e 22%,#3d0070 38%,#a78bfa 47%,#4c0085 53%,#0d001c 68%,#2e0052 84%,#030008 100%) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+  animation:none;
+}
+
+.profile-hero3::before,
+.profile-hero3::after{ display:none; }
+
+.tx-row,
+.budget-row,
+.menu-tile,
+.profile-tile,
+.mini-stat,
+.icon-circle-btn,
+.quick-action__circle,
+.search-bar__input,
+.filter-chip{
+  border:1px solid rgba(147,51,234,.5) !important;
+  background:linear-gradient(115deg,#05000d 0%,#17002e 30%,#3d0070 47%,#4c0085 58%,#0d001c 78%,#030008 100%) !important;
+  box-shadow:none;
+}
+
+.profile-tile:nth-child(1),
+.profile-tile:nth-child(2),
+.profile-tile:nth-child(3),
+.profile-tile:nth-child(4){
+  background:linear-gradient(115deg,#05000d 0%,#17002e 30%,#3d0070 47%,#4c0085 58%,#0d001c 78%,#030008 100%) !important;
+}
+
+.bottom-nav{
+  background:rgba(5,0,13,.92);
+  border-top:1px solid rgba(147,51,234,.5);
+}
+
+.sheet-container{
+  background:linear-gradient(180deg,#17002e,#030008);
+  border-color:rgba(147,51,234,.5);
+}
+
+.splash{
+  background:
+    radial-gradient(ellipse 80% 34% at 50% 32%,rgba(233,213,255,.16),transparent 70%),
+    linear-gradient(115deg,#05000d 0%,#17002e 22%,#3d0070 38%,#a78bfa 47%,#4c0085 53%,#0d001c 68%,#2e0052 84%,#030008 100%);
+}
