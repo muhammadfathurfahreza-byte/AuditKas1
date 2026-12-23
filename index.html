@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#030008" />
+  <meta name="theme-color" content="#09090E" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,48 +18,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 <style>
-/* === UNGU CERMIN GELAP + GALAKSI + BINTANG JARANG === */
-.hero-balance{
-  position:relative; overflow:hidden;
-  border:2px solid #9333ea !important;
-  background:
-    radial-gradient(ellipse 90% 45% at 65% 55%, rgba(0,0,0,.85), transparent 65%),
-    linear-gradient(115deg,#05000d 0%,#17002e 22%,#3d0070 38%,#a78bfa 47%,#4c0085 53%,#0d001c 68%,#2e0052 84%,#030008 100%) !important;
-}
-.hero-balance::after{
-  content:""; position:absolute; inset:-40% -20%;
-  transform:rotate(-16deg); filter:blur(22px);
-  background:radial-gradient(ellipse 70% 18% at 50% 42%, rgba(233,213,255,.20), rgba(255,255,255,.10) 45%, transparent 70%);
-  z-index:1; pointer-events:none;
-}
-.hero-balance canvas.bintang{
-  position:absolute; inset:0; width:100%; height:100%;
-  z-index:1; pointer-events:none;
-}
+.hero-balance{position:relative; overflow:hidden;}
 .hero-balance::before{
   content:""; position:absolute; top:0; left:-100%;
   width:50%; height:100%;
-  background:linear-gradient(90deg, transparent, rgba(167,139,250,.22), transparent);
-  animation: kilauJalan 4s infinite;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  animation: kilauJalan 2.5s infinite;
   z-index:5; pointer-events:none;
 }
-@keyframes kilauJalan{ 0%{left:-100%} 60%,100%{left:130%} }
+@keyframes kilauJalan{
+  0%{left:-100%} 60%,100%{left:130%}
+}
 .hero-balance small, .hero-balance h1, .hero-balance .row{
   position:relative; z-index:2;
 }
 .splash-photo-wrap{
-  width:150px; height:150px; border-radius:50%; padding:4px;
+  width:150px; height:150px;
+  border-radius:50%;
+  padding:4px;
   background: conic-gradient(#C6F135, #09090E, #C6F135, #09090E, #C6F135);
   animation: putarCahaya 2s linear infinite, zoomMasuk 0.8s ease;
   box-shadow: 0 0 40px rgba(198,241,53,.45);
 }
-.splash-photo{ width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+.splash-photo{
+  width:100%; height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+}
 @keyframes putarCahaya{ to{ transform: rotate(360deg); } }
 @keyframes zoomMasuk{ from{ transform: scale(0.3); opacity:0; } to{ transform: scale(1); opacity:1; } }
 .auditkas-brand{
-  display:flex; align-items:center; gap:7px; position:relative; z-index:3;
-  background:transparent !important; padding:0 !important;
-  border-radius:0 !important; box-shadow:none !important; border:none !important;
+  display:flex; align-items:center; gap:7px;
+  position:relative; z-index:3;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
   animation: nafasLogo 2.8s ease-in-out infinite;
 }
 @keyframes nafasLogo{
@@ -70,7 +65,8 @@
 .auditkas-icon{
   width:28px; height:28px; flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
-  position:relative; overflow:visible; background:transparent !important;
+  position:relative; overflow:visible;
+  background: transparent !important;
 }
 .auditkas-icon svg{ width:28px; height:28px; filter: drop-shadow(0 0 8px rgba(198,241,53,.6)); }
 .auditkas-text{ line-height:1; display:flex; flex-direction:column; }
@@ -102,7 +98,8 @@
     <div class="splash__sub" style="margin-top:6px; opacity:.7;">by Fathur</div>
   </div>
   <div class="app-shell">
-    <main id="app-content" class="app-content" aria-live="polite"></main>
+    <main id="app-content" class="app-content" aria-live="polite">
+    </main>
     <nav class="bottom-nav" aria-label="Navigasi utama">
       <button type="button" class="nav-item is-active" data-tab="beranda" aria-label="Beranda">
         <span class="nav-icon" data-lucide="home"></span>
@@ -138,48 +135,14 @@
   <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
   <script src="app.js"></script>
   <script>
-  // === BINTANG JARANG MENYEBAR DI KARTU ATAS ===
-  function pasangBintang(){
-    document.querySelectorAll('.hero-balance').forEach(function(card){
-      if(card.querySelector('canvas.bintang')) return;
-      var c=document.createElement('canvas');
-      c.className='bintang';
-      card.prepend(c);
-      var x=c.getContext('2d'), stars=[];
-      function resize(){
-        c.width=card.clientWidth; c.height=card.clientHeight;
-        stars=Array.from({length:119},function(_,i){
-          return {x:Math.random()*c.width, y:Math.random()*c.height,
-            r:.6+Math.random()*1.1, s:.15+Math.random()*.45,
-            col:i%9===0?'#fde047':(i%3===0?'#e9d5ff':'#ffffff'),
-            p:Math.random()*6.28};
-        });
-      }
-      resize(); addEventListener('resize',resize);
-      (function draw(t){
-        if(!document.body.contains(c)) return;
-        x.clearRect(0,0,c.width,c.height);
-        stars.forEach(function(s){
-          s.x+=s.s; s.y+=s.s*.35;
-          if(s.x>c.width)s.x=0; if(s.y>c.height)s.y=0;
-          x.globalAlpha=.55+.4*Math.sin(t/600+s.p);
-          x.fillStyle=s.col; x.beginPath();
-          x.arc(s.x,s.y,s.r,0,6.29); x.fill();
-        });
-        requestAnimationFrame(draw);
-      })(0);
-    });
-  }
-  new MutationObserver(pasangBintang).observe(document.body,{childList:true,subtree:true});
-  setInterval(pasangBintang,800);
-
-  // === LOGO AUDITKAS FINAL ===
+  // === LOGO AUDITKAS FINAL - PASANG TERUS, GAK MATI PAS SINKRON ===
   function pasangLogoAuditKas(){
     document.querySelectorAll('.hero-balance').forEach(function(card){
       var semua = Array.from(card.querySelectorAll('*')).reverse();
       semua.forEach(function(el){
         if(el.classList.contains('auditkas-brand')) return;
         if(el.closest('.auditkas-brand')) return;
+        if(el.classList.contains('hero-balance')) return;
         var teks = (el.textContent || '').trim().toUpperCase().replace(/•/g,'').trim();
         if(teks === 'AUDITKAS'){
           el.style.setProperty('display','none','important');
@@ -190,53 +153,65 @@
       var logo = document.createElement('div');
       logo.className = 'auditkas-brand';
       logo.innerHTML = '<div class="auditkas-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 27 L14 5 L19 5 L11 27 Z" fill="#C6F135"/><path d="M20 5 L25 5 L25 27 L20 27 Z" fill="#C6F135"/></svg></div><div class="auditkas-text"><div class="auditkas-name">Audit<b>Kas</b></div><div class="auditkas-sub">Keuangan Pribadi</div></div>';
-      logo.style.position='absolute'; logo.style.top='12px'; logo.style.right='14px';
-      logo.style.background='transparent'; logo.style.padding='0';
-      logo.style.borderRadius='0'; logo.style.boxShadow='none'; logo.style.border='none';
+      logo.style.position = 'absolute';
+      logo.style.top = '12px';
+      logo.style.right = '14px';
+      logo.style.background = 'transparent';
+      logo.style.padding = '0';
+      logo.style.borderRadius = '0';
+      logo.style.boxShadow = 'none';
+      logo.style.border = 'none';
       card.appendChild(logo);
     });
   }
+  // Observer jalan terus, gak pernah disconnect - ini kunci-nya biar gak balik ke logo lama pas Tes Koneksi
   var obs = new MutationObserver(function(){ pasangLogoAuditKas(); });
   obs.observe(document.body, {childList:true, subtree:true});
   setInterval(pasangLogoAuditKas, 800);
   setTimeout(pasangLogoAuditKas, 500);
 
-  // === ANIMASI NOMINAL DARI 0 ===
+  // === ANIMASI NOMINAL DARI 0 - FINAL, TUNGGU ANGKA DIEM DULU ===
   function animasiNominal(){
     var h1 = document.querySelector('.hero-balance h1');
     if(!h1 || h1.dataset.animasiDone === '1') return;
-    var angkaTarget = parseInt((h1.textContent||'').replace(/[^0-9]/g,''), 10);
+    var teksAsli = h1.textContent || '';
+    var angkaTarget = parseInt(teksAsli.replace(/[^0-9]/g,''), 10);
     if(!angkaTarget || angkaTarget <= 0) return;
     h1.dataset.animasiDone = '1';
-    var durasi = 1200, mulai = null;
+    var durasi = 1200;
+    var mulai = null;
     function jalan(timestamp){
       if(!mulai) mulai = timestamp;
-      var progress = Math.min((timestamp - mulai) / durasi, 1);
+      var jalanWaktu = timestamp - mulai;
+      var progress = Math.min(jalanWaktu / durasi, 1);
       var halus = 1 - Math.pow(1 - progress, 3);
-      h1.textContent = 'Rp' + Math.floor(angkaTarget * halus).toLocaleString('id-ID');
-      if(progress < 1) requestAnimationFrame(jalan);
-      else h1.textContent = 'Rp' + angkaTarget.toLocaleString('id-ID');
+      var nilaiSekarang = Math.floor(angkaTarget * halus);
+      h1.textContent = 'Rp' + nilaiSekarang.toLocaleString('id-ID');
+      if(progress < 1){
+        requestAnimationFrame(jalan);
+      } else {
+        h1.textContent = 'Rp' + angkaTarget.toLocaleString('id-ID');
+      }
     }
     h1.textContent = 'Rp0';
     requestAnimationFrame(jalan);
   }
-  var nilaiTerakhir = '', diemBerapaKali = 0;
+  var nilaiTerakhir = '';
+  var diemBerapaKali = 0;
   var cekNominal = setInterval(function(){
     var h1 = document.querySelector('.hero-balance h1');
     if(!h1 || !h1.textContent.includes('Rp')) return;
-    if(h1.textContent === nilaiTerakhir) diemBerapaKali++;
-    else { diemBerapaKali = 0; nilaiTerakhir = h1.textContent; }
+    if(h1.textContent === nilaiTerakhir){
+      diemBerapaKali++;
+    } else {
+      diemBerapaKali = 0;
+      nilaiTerakhir = h1.textContent;
+    }
     if(diemBerapaKali >= 2 && h1.textContent !== 'Rp0'){
       animasiNominal();
       if(h1.dataset.animasiDone === '1') clearInterval(cekNominal);
-   }
+    }
   }, 300);
-  </script>
-  <script>
-  setTimeout(function(){
-    var s=document.getElementById('splash');
-    if(s) s.classList.add('is-hidden');
-  },3500);
   </script>
 </body>
 </html>
