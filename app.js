@@ -250,6 +250,7 @@
       lastSync: '',
       transaksi: demo.transaksi,
       budgetRaw: demo.budgetRaw, // [{ kategori, budgetBulanan }]
+             periodeAktif: 0,
     };
   };
 
@@ -286,6 +287,7 @@
         lastSync: state.lastSync,
         transaksi: state.transaksi,
         budgetRaw: state.budgetRaw,
+        periodeAktif: state.periodeAktif,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {
@@ -390,6 +392,7 @@
         budgetBulanan: Math.round(Number(b.budgetBulanan) || 0),
       }));
       state.lastSync = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      state.periodeAktif = Number(data.periodeAktif ?? data.periode ?? state.periodeAktif ?? 0);
       state.syncStatus = 'ok';
       persistState();
       renderCurrent();
@@ -814,6 +817,49 @@
     `;
   }
 
+  function getCoinMode() {
+    const h = new Date().getHours();
+    if (h < 11) return 'pagi';
+    if (h < 15) return 'siang';
+    if (h < 18) return 'sore';
+    return 'malam';
+  }
+
+  function renderCoinMascot() {
+    const mode = getCoinMode();
+    const eyes = mode === 'malam'
+      ? '<path d="M20 27q3 3 6 0M34 27q3 3 6 0" stroke="#3f6212" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+      : '<circle cx="23" cy="26" r="2.6" fill="#1a2e05"/><circle cx="37" cy="26" r="2.6" fill="#1a2e05"/>';
+    const mouth = mode === 'malam'
+      ? '<circle cx="30" cy="36" r="2.6" fill="none" stroke="#3f6212" stroke-width="2"/>'
+      : '<path d="M23 34q7 6 14 0" stroke="#3f6212" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    const zzz = mode === 'malam' ? '<text x="46" y="12" font-size="11" font-weight="800" fill="#a78bfa">z</text>' : '';
+    return `<button type="button" class="coin-mascot coin-${mode}" data-action="coin-tap" aria-label="Maskot AuditKas">
+      <svg viewBox="0 0 60 60">
+        <path d="M14 32q-8 2-9 9" stroke="#a3e635" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="coin-arm-r"><path d="M46 32q8-3 9-11" stroke="#a3e635" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="55" cy="19" r="3.4" fill="#c6f432"/></g>
+        <circle cx="30" cy="30" r="19" fill="#c6f432" stroke="#84cc16" stroke-width="3"/>
+        <circle cx="30" cy="30" r="14.5" fill="none" stroke="#84cc16" stroke-width="1.6" stroke-dasharray="3 3"/>
+        ${eyes}${mouth}
+        <text x="30" y="47" text-anchor="middle" font-size="8" font-weight="900" fill="#3f6212">Rp</text>
+        ${zzz}
+      </svg></button>`;
+  }
+
+  const TIPS_HARIAN = [
+    'Catat pengeluaran kecil juga ya, biar budget nggak bocor halus.',
+    'Sebelum checkout, tunggu 10 menit. Masih pengen? Baru beli.',
+    'Sisihkan tabungan di awal periode, bukan dari sisa.',
+    'Cek kategori paling boros minggu ini, rem dikit aja.',
+    'Jajan boleh, asal masuk budget Hiburan.',
+    'Bawa botol minum sendiri, hematnya kerasa sebulan.',
+    'Promo bukan hemat kalau barangnya nggak dibutuhkan.',
+  ];
+  function getTipsHariIni() {
+    const d = new Date();
+    const idx = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) % TIPS_HARIAN.length;
+    return TIPS_HARIAN[idx];
+  }
   // ===================================================================
   // SCREEN RENDERERS
   // ===================================================================
