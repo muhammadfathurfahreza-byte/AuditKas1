@@ -2113,3 +2113,15 @@ body {
 .profile-tile__sub{color:rgba(255,255,255,.88)}
 .periode-card{background:linear-gradient(150deg,rgba(139,92,246,.3),rgba(255,255,255,.04));border:1px solid rgba(167,139,250,.48)}
 .tips-hero{background:linear-gradient(135deg,#65a30d,#15803d);box-shadow:0 14px 34px rgba(101,163,13,.38)}
+/* ===== Koin berkaki + gerak variasi ===== */
+.coin-mascot svg{width:100%;height:100%;overflow:visible}
+.coin-eye{transform-box:fill-box;transform-origin:center;animation:coinBlink 3.4s infinite}
+.coin-arm-wave{transform-box:fill-box;transform-origin:bottom left;animation:coinWave 1.6s ease-in-out infinite}
+.coin-leg{transform-box:fill-box;transform-origin:top center}
+.coin-leg-l{animation:coinLeg .8s ease-in-out infinite alternate}
+.coin-leg-r{animation:coinLeg .8s ease-in-out infinite alternate-reverse}
+.coin-prop{animation:coinProp 2.6s ease-in-out infinite}
+@keyframes coinBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes coinWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes coinLeg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes coinProp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
