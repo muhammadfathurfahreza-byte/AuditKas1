@@ -2053,3 +2053,19 @@ body {
 .summary-row b.is-in{color:var(--lime)} .summary-row b.is-out{color:#fda4af}
 .btn-reset-periode{width:100%;padding:14px;border-radius:999px;border:1px solid rgba(198,244,50,.5);background:rgba(198,244,50,.1);color:var(--lime);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .btn-reset-periode:active{transform:scale(.98)}
+/* ===== Profil baru ===== */
+.profile-hero2{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px 0 4px}
+.avatar-ring{position:relative;width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#c6f432,#8b5cf6,#38bdf8,#c6f432);cursor:pointer}
+.avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0b0f14}
+.avatar-cam{position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:#c6f432;color:#111608;display:flex;align-items:center;justify-content:center;font-size:14px;border:3px solid #0b0f14}
+.avatar-ring.is-wiggle{animation:avatarWiggle .55s ease}
+@keyframes avatarWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg) scale(1.05)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+.spark{position:absolute;left:50%;top:50%;color:#c6f432;font-size:15px;pointer-events:none;animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.coin-mascot.is-spin svg{animation:coinSpin .7s ease}
+@keyframes coinSpin{to{transform:rotateY(360deg)}}
+.profile-tip{font-size:12.5px;color:var(--text-secondary);background:rgba(198,244,50,.08);border:1px solid rgba(198,244,50,.25);border-radius:14px;padding:9px 13px;max-width:320px}
+.profile-menu{display:flex;flex-direction:column;padding:6px}
+.profile-menu__item{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:none;color:#fff;font-size:14.5px;font-weight:600;padding:14px 12px;cursor:pointer;border-radius:12px;text-align:left}
+.profile-menu__item:active{background:rgba(255,255,255,.06)}
+.profile-menu__item + .profile-menu__item{border-top:1px solid rgba(255,255,255,.06)}
