@@ -1217,117 +1217,46 @@
     `;
   }
 
-  function renderProfil() {
+    function renderProfil() {
+    const m = computeMetrics(state.selectedMonth);
     const statusCls = state.syncStatus === 'error' ? 'is-error' : state.mode === 'live' ? 'is-live' : 'is-demo';
     const statusTxt =
-      state.syncStatus === 'syncing'
-        ? 'Menyinkronkan...'
-        : state.syncStatus === 'error'
-        ? 'Koneksi Error'
-        : state.mode === 'live'
-        ? `Terhubung Sheets${state.lastSync ? ` • ${state.lastSync}` : ''}`
-        : 'Mode Demo (Lokal)';
+      state.syncStatus === 'syncing' ? 'Menyinkronkan...'
+      : state.syncStatus === 'error' ? 'Koneksi Error'
+      : state.mode === 'live' ? `Terhubung Sheets${state.lastSync ? ` • ${state.lastSync}` : ''}`
+      : 'Mode Demo (Lokal)';
 
     return `
       <section class="screen">
-        <header class="page-header">
-          <h1 class="page-title">Profil</h1>
-        </header>
+        <header class="page-header"><h1 class="page-title">Profil</h1></header>
 
-        <div class="profile-hero">
-          <button type="button" class="profile-avatar-btn" data-action="change-avatar" aria-label="Ganti foto profil">
+        <div class="profile-hero2">
+          <div class="avatar-ring" data-action="avatar-tap">
             <img src="${escapeHtml(state.settings.avatar)}" alt="Avatar" />
-            <span class="profile-avatar-edit">✎</span>
-          </button>
-          <input id="avatar-file-input" type="file" accept="image/*" hidden />
-          <div style="min-width:0;flex:1;">
-            <h2 class="profile-name">${escapeHtml(state.settings.userName)}</h2>
-            <div class="profile-sub">AuditKas • Personal Finance</div>
-            <span class="status-badge ${statusCls}">
-              <span class="sync-dot ${state.mode === 'live' && state.syncStatus !== 'error' ? 'is-live' : state.syncStatus === 'error' ? 'is-error' : ''}"></span>
-              ${statusTxt}
-            </span>
+            <span class="avatar-cam" data-action="change-avatar">✎</span>
           </div>
+          <input id="avatar-file-input" type="file" accept="image/*" hidden />
+          <h2 class="profile-name">${escapeHtml(state.settings.userName)}</h2>
+          <div class="profile-sub">AuditKas • Personal Finance</div>
+          <span class="status-badge ${statusCls}">
+            <span class="sync-dot ${state.mode === 'live' && state.syncStatus !== 'error' ? 'is-live' : state.syncStatus === 'error' ? 'is-error' : ''}"></span>
+            ${statusTxt}
+          </span>
+          ${renderCoinMascot()}
+          <div class="profile-tip">💡 ${escapeHtml(getTipsHariIni())}</div>
         </div>
 
         <div class="mini-stats-grid">
-          <div class="mini-stat">
-            <div class="mini-stat__val">${state.transaksi.length}</div>
-            <div class="mini-stat__lbl">Transaksi</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat__val">${state.budgetRaw.length}</div>
-            <div class="mini-stat__lbl">Kategori Budget</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat__val">${state.mode === 'live' ? 'Live' : 'Demo'}</div>
-            <div class="mini-stat__lbl">Sumber Data</div>
-          </div>
+          <div class="mini-stat"><div class="mini-stat__val">${state.transaksi.length}</div><div class="mini-stat__lbl">Transaksi</div></div>
+          <div class="mini-stat"><div class="mini-stat__val">${state.budgetRaw.length}</div><div class="mini-stat__lbl">Kategori Budget</div></div>
+          <div class="mini-stat"><div class="mini-stat__val">${state.hideBalance ? '•••' : formatRpShort(m.totalSaldo)}</div><div class="mini-stat__lbl">Total Saldo</div></div>
         </div>
 
-        <!-- Pengaturan Nama & Koneksi Google Sheets -->
-        <div class="card" style="display:flex;flex-direction:column;gap:13px;">
-          <div class="section-head">
-            <h2 class="section-title">Koneksi Google Sheets</h2>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="cfg-name">Nama Tampilan</label>
-            <input id="cfg-name" type="text" class="form-input" value="${escapeHtml(state.settings.userName)}" placeholder="Nama kamu" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="cfg-url">URL Web App Google Apps Script (/exec)</label>
-            <input id="cfg-url" type="url" class="form-input" value="${escapeHtml(state.settings.webAppUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="cfg-key">APP_API_KEY</label>
-            <div class="input-with-btn">
-              <input id="cfg-key" type="password" class="form-input" value="${escapeHtml(state.settings.apiKey)}" placeholder="Masukkan PIN rahasia dari Code.gs" />
-              <button type="button" class="input-eye-btn" data-action="toggle-key-vis" aria-label="Lihat key">${ICONS.eye}</button>
-            </div>
-          </div>
-          ${state.syncError ? `<div style="font-size:12px;color:var(--danger);">${escapeHtml(state.syncError)}</div>` : ''}
-          <button type="button" class="btn btn-primary" data-action="save-and-sync" ${state.syncStatus === 'syncing' ? 'disabled' : ''}>
-            ${state.syncStatus === 'syncing' ? 'Menyambungkan...' : 'Tes Koneksi & Sinkronkan'}
-          </button>
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary" data-action="save-profile-only">Simpan Profil</button>
-            <button type="button" class="btn btn-secondary" data-action="use-demo-mode">Pakai Demo</button>
-          </div>
-        </div>
-
-        <!-- Preferensi -->
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:8px;">Preferensi</h2>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-row__title">Sembunyikan saldo default</div>
-              <div class="toggle-row__sub">Saldo tertutup saat aplikasi baru dibuka</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="pref-hide" ${state.settings.hideByDefault ? 'checked' : ''} />
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-row__title">Sinkron otomatis</div>
-              <div class="toggle-row__sub">Ambil data terbaru saat app dibuka (mode Live)</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="pref-autosync" ${state.settings.autoSync ? 'checked' : ''} />
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Utilitas Audit -->
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <h2 class="section-title">Alat Audit & Panduan</h2>
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary" data-action="export-csv">${ICONS.download} Export CSV</button>
-            <button type="button" class="btn btn-secondary" data-action="open-guide">Panduan Setup</button>
-          </div>
-          <button type="button" class="btn btn-danger" data-action="reset-local">Reset Cache Lokal</button>
+        <div class="card profile-menu">
+          <button type="button" class="profile-menu__item" data-action="open-settings"><span>⚙️ Pengaturan</span><span>›</span></button>
+          <button type="button" class="profile-menu__item" data-action="sync-now"><span>🔄 Sinkronkan Sheets</span><span>›</span></button>
+          <button type="button" class="profile-menu__item" data-action="export-csv"><span>⬇️ Export CSV</span><span>›</span></button>
+          <button type="button" class="profile-menu__item" data-action="open-help"><span>❓ Bantuan</span><span>›</span></button>
         </div>
       </section>
     `;
@@ -1943,6 +1872,49 @@
       root.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSheet));
     });
   }
+  function openSettingsSheet() {
+    openSheet(`
+      <div class="sheet-header"><h3 class="sheet-title">Pengaturan</h3><button type="button" class="sheet-close" data-close>×</button></div>
+      <div class="form-group"><label class="form-label">Nama Tampilan</label><input id="cfg-name" type="text" class="form-input" value="${escapeHtml(state.settings.userName)}" /></div>
+      <div class="form-group"><label class="form-label">URL Web App (/exec)</label><input id="cfg-url" type="url" class="form-input" value="${escapeHtml(state.settings.webAppUrl)}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+      <div class="form-group"><label class="form-label">APP_API_KEY</label><input id="cfg-key" type="password" class="form-input" value="${escapeHtml(state.settings.apiKey)}" /></div>
+      ${state.syncError ? `<div style="font-size:12px;color:var(--danger);">${escapeHtml(state.syncError)}</div>` : ''}
+      <button type="button" class="btn btn-primary" id="set-sync">Tes Koneksi & Sinkronkan</button>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="set-save">Simpan Saja</button>
+        <button type="button" class="btn btn-secondary" id="set-demo">Pakai Demo</button>
+      </div>
+      <div class="toggle-row"><div><div class="toggle-row__title">Sembunyikan saldo default</div></div>
+        <label class="switch"><input type="checkbox" id="pref-hide" ${state.settings.hideByDefault ? 'checked' : ''} /><span class="switch-slider"></span></label></div>
+      <div class="toggle-row"><div><div class="toggle-row__title">Sinkron otomatis</div></div>
+        <label class="switch"><input type="checkbox" id="pref-autosync" ${state.settings.autoSync ? 'checked' : ''} /><span class="switch-slider"></span></label></div>
+      <button type="button" class="btn btn-danger" id="set-reset">Reset Cache Lokal</button>
+    `, (root) => {
+      root.querySelector('[data-close]').addEventListener('click', closeSheet);
+      const readCfg = () => {
+        const name = root.querySelector('#cfg-name').value.trim();
+        if (name) state.settings.userName = name;
+        state.settings.webAppUrl = root.querySelector('#cfg-url').value.trim();
+        state.settings.apiKey = root.querySelector('#cfg-key').value.trim();
+        persistState();
+      };
+      root.querySelector('#set-sync').addEventListener('click', () => { readCfg(); closeSheet(); syncFromSheets(false); });
+      root.querySelector('#set-save').addEventListener('click', () => { readCfg(); closeSheet(); renderCurrent(); showToast('Pengaturan disimpan.'); });
+      root.querySelector('#set-demo').addEventListener('click', () => {
+        const demo = createDemoData();
+        state.mode = 'demo'; state.syncStatus = 'idle'; state.syncError = '';
+        state.transaksi = demo.transaksi; state.budgetRaw = demo.budgetRaw; state.periodeAktif = 0;
+        persistState(); closeSheet(); renderCurrent(); showToast('Beralih ke Data Demo.');
+      });
+      root.querySelector('#pref-hide').addEventListener('change', (e) => { state.settings.hideByDefault = e.target.checked; state.hideBalance = e.target.checked; persistState(); });
+      root.querySelector('#pref-autosync').addEventListener('change', (e) => { state.settings.autoSync = e.target.checked; persistState(); });
+      root.querySelector('#set-reset').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEY); state = defaultState(); closeSheet(); renderCurrent(); showToast('Cache lokal direset.'); });
+    });
+  }
+
+  function openHelpSheet() {
+    openGuideSheet();
+  }
 
   function exportCsv() {
     const header = ['Tanggal', 'Jam', 'Tipe', 'Nominal', 'Kategori', 'Deskripsi', 'Metode', 'Bulan'];
@@ -2075,6 +2047,27 @@
         else if (act === 'change-avatar') {
           document.getElementById('avatar-file-input')?.click();
         }
+                 else if (act === 'avatar-tap') {
+          el.classList.remove('is-wiggle');
+          void el.offsetWidth;
+          el.classList.add('is-wiggle');
+          for (let i = 0; i < 7; i++) {
+            const s = document.createElement('span');
+            s.className = 'spark';
+            s.textContent = '✦';
+            s.style.setProperty('--dx', `${(Math.random() - 0.5) * 110}px`);
+            s.style.setProperty('--dy', `${(Math.random() - 0.5) * 110}px`);
+            el.appendChild(s);
+            setTimeout(() => s.remove(), 850);
+          }
+        }
+        else if (act === 'coin-tap') {
+          el.classList.remove('is-spin');
+          void el.offsetWidth;
+          el.classList.add('is-spin');
+        }
+        else if (act === 'open-settings') openSettingsSheet();
+        else if (act === 'open-help') openHelpSheet();
       });
     });
 
