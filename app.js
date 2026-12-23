@@ -1217,51 +1217,70 @@
     `;
   }
 
-    function renderProfil() {
+     function renderProfil() {
     const m = computeMetrics(state.selectedMonth);
-    const statusCls = state.syncStatus === 'error' ? 'is-error' : state.mode === 'live' ? 'is-live' : 'is-demo';
     const statusTxt =
       state.syncStatus === 'syncing' ? 'Menyinkronkan...'
       : state.syncStatus === 'error' ? 'Koneksi Error'
-      : state.mode === 'live' ? `Terhubung Sheets${state.lastSync ? ` • ${state.lastSync}` : ''}`
+      : state.mode === 'live' ? 'Terhubung Sheets'
       : 'Mode Demo (Lokal)';
 
     return `
       <section class="screen">
-        <header class="page-header"><h1 class="page-title">Profil</h1></header>
-
-        <div class="profile-hero2">
+        <div class="profile-hero3">
+          ${renderCoinMascot()}
           <div class="avatar-ring" data-action="avatar-tap">
             <img src="${escapeHtml(state.settings.avatar)}" alt="Avatar" />
-            <span class="avatar-cam" data-action="change-avatar">✎</span>
+            <span class="avatar-cam" data-action="change-avatar">📷</span>
           </div>
           <input id="avatar-file-input" type="file" accept="image/*" hidden />
-          <h2 class="profile-name">${escapeHtml(state.settings.userName)}</h2>
-          <div class="profile-sub">AuditKas • Personal Finance</div>
-          <span class="status-badge ${statusCls}">
-            <span class="sync-dot ${state.mode === 'live' && state.syncStatus !== 'error' ? 'is-live' : state.syncStatus === 'error' ? 'is-error' : ''}"></span>
-            ${statusTxt}
-          </span>
-          ${renderCoinMascot()}
-          <div class="profile-tip">💡 ${escapeHtml(getTipsHariIni())}</div>
+          <div class="profile-hero3__info">
+            <h2 class="profile-name">${escapeHtml(state.settings.userName)}</h2>
+            <div class="profile-sub">AuditKas • Personal Finance</div>
+            <div class="profile-badges">
+              <span class="badge-live">● ${statusTxt}</span>
+              <span class="badge-periode">📅 Periode Aktif: ${state.periodeAktif ?? 0}</span>
+            </div>
+          </div>
         </div>
 
         <div class="mini-stats-grid">
-          <div class="mini-stat"><div class="mini-stat__val">${state.transaksi.length}</div><div class="mini-stat__lbl">Transaksi</div></div>
-          <div class="mini-stat"><div class="mini-stat__val">${state.budgetRaw.length}</div><div class="mini-stat__lbl">Kategori Budget</div></div>
-          <div class="mini-stat"><div class="mini-stat__val">${state.hideBalance ? '•••' : formatRpShort(m.totalSaldo)}</div><div class="mini-stat__lbl">Total Saldo</div></div>
+          <div class="mini-stat"><div class="mini-stat__val">🧾 ${state.transaksi.length}</div><div class="mini-stat__lbl">Transaksi</div></div>
+          <div class="mini-stat"><div class="mini-stat__val">👛 ${state.budgetRaw.length}</div><div class="mini-stat__lbl">Kategori Budget</div></div>
+          <div class="mini-stat"><div class="mini-stat__val" style="color:var(--lime)">● ${state.mode === 'live' ? 'Live' : 'Demo'}</div><div class="mini-stat__lbl">Sumber Data</div></div>
         </div>
 
-        <div class="card profile-menu">
-          <button type="button" class="profile-menu__item" data-action="open-settings"><span>⚙️ Pengaturan</span><span>›</span></button>
-          <button type="button" class="profile-menu__item" data-action="sync-now"><span>🔄 Sinkronkan Sheets</span><span>›</span></button>
-          <button type="button" class="profile-menu__item" data-action="export-csv"><span>⬇️ Export CSV</span><span>›</span></button>
-          <button type="button" class="profile-menu__item" data-action="open-help"><span>❓ Bantuan</span><span>›</span></button>
+        <div class="profile-grid">
+          <button type="button" class="profile-tile" data-action="change-avatar"><span class="profile-tile__icon">👤</span><span class="profile-tile__title">Foto Profil ›</span><span class="profile-tile__sub">Ganti foto</span></button>
+          <button type="button" class="profile-tile" data-action="sync-now"><span class="profile-tile__icon">☁️</span><span class="profile-tile__title">Sinkronkan ›</span><span class="profile-tile__sub">Data Sheets</span></button>
+          <button type="button" class="profile-tile" data-action="open-settings"><span class="profile-tile__icon">⚙️</span><span class="profile-tile__title">Pengaturan ›</span><span class="profile-tile__sub">Preferensi aplikasi</span></button>
+          <button type="button" class="profile-tile" data-action="open-help"><span class="profile-tile__icon">❓</span><span class="profile-tile__title">Bantuan ›</span><span class="profile-tile__sub">FAQ & Dukungan</span></button>
         </div>
+
+        <div class="card periode-card">
+          <div class="section-head">
+            <h2 class="section-title">📅 Ringkasan Periode ${state.periodeAktif ?? 0}</h2>
+            <span class="badge-periode">Periode ${state.periodeAktif ?? 0}</span>
+          </div>
+          <div class="periode-split">
+            <div><div class="mini-stat__lbl">↗ Pemasukan</div><div class="periode-val" style="color:var(--lime)">${state.hideBalance ? 'Rp •••' : formatRp(m.monthIncome)}</div></div>
+            <div><div class="mini-stat__lbl">↓ Pengeluaran</div><div class="periode-val" style="color:#f87171">${state.hideBalance ? 'Rp •••' : formatRp(m.monthExpense)}</div></div>
+          </div>
+          <div class="section-head"><span class="mini-stat__lbl">Budget terpakai</span><strong style="color:var(--lime)">${m.budgetPct}%</strong></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, m.budgetPct)}%;background:var(--lime)"></div></div>
+        </div>
+
+        <div class="tips-hero">
+          <div>
+            <div class="tips-hero__title">💡 Tips hari ini</div>
+            <div class="tips-hero__text">${escapeHtml(getTipsHariIni())}</div>
+          </div>
+          ${renderCoinMascot()}
+        </div>
+        <div class="profile-footer">AuditKas v2.0.0<br/>Personal Finance • ${escapeHtml(state.settings.userName)}</div>
       </section>
     `;
   }
-
   // ===================================================================
   // BOTTOM SHEETS (MODALS)
   // ===================================================================
