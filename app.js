@@ -869,7 +869,7 @@
         </svg>
       </div>`;
   }
-  }
+  };
 
   const TIPS_HARIAN = [
     'Catat pengeluaran kecil juga ya, biar budget nggak bocor halus.',
