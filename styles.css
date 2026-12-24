@@ -2546,3 +2546,12 @@ body:has(.screen-profil) #fab-add{
   top:6px;
   z-index:3;
 }
+/* Kabut ditipiskan */
+.screen-profil::before{
+  opacity:.42 !important;
+  filter:blur(26px) !important;
+}
+.screen-profil .profile-hero3::before{
+  opacity:.45 !important;
+  filter:blur(22px) !important;
+}
