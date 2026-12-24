@@ -2694,3 +2694,49 @@ body::before{
   background-size:260px 310px !important;
   animation:bgStarsFall2 15s linear infinite, starsTwinkle 2.6s ease-in-out infinite alternate !important;
 }
+/* ===== BINTANG LATAR DI APP-SHELL ===== */
+.app-shell,.app-content{
+  background:transparent !important;
+  background-color:transparent !important;
+}
+.app-shell{position:relative}
+.app-shell::before{
+  content:"";
+  position:fixed;
+  inset:-80% 0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 18px 26px,#fff,transparent),
+    radial-gradient(2px 2px at 56px 74px,#d9f99d,transparent),
+    radial-gradient(3px 3px at 104px 40px,#fff,transparent),
+    radial-gradient(2px 2px at 148px 108px,#e5e7eb,transparent),
+    radial-gradient(2.5px 2.5px at 188px 58px,#bef264,transparent),
+    radial-gradient(2px 2px at 226px 142px,#fff,transparent),
+    radial-gradient(2.5px 2.5px at 34px 168px,#fff,transparent),
+    radial-gradient(2px 2px at 84px 204px,#d9f99d,transparent),
+    radial-gradient(3px 3px at 132px 178px,#fff,transparent),
+    radial-gradient(2px 2px at 176px 232px,#e5e7eb,transparent),
+    radial-gradient(2.5px 2.5px at 218px 196px,#bef264,transparent),
+    radial-gradient(2px 2px at 62px 262px,#fff,transparent),
+    radial-gradient(2px 2px at 158px 286px,#fff,transparent),
+    radial-gradient(2px 2px at 238px 268px,#d9f99d,transparent);
+  background-size:260px 310px;
+  animation:bgStarsFall2 15s linear infinite, starsTwinkle 2.6s ease-in-out infinite alternate;
+}
+/* Bintang jatuh di latar, belakang kartu */
+.app-shell::after{
+  content:"";
+  position:fixed;
+  top:10%;right:0;
+  width:120px;height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(90deg,transparent,#ecfccb);
+  filter:drop-shadow(0 0 6px #a3e635);
+  opacity:0;
+  animation:bgShoot2 6.5s ease-in infinite;
+}
+.app-content{position:relative;z-index:1}
+.bottom-nav{position:relative;z-index:2}
