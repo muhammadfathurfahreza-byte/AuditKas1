@@ -1250,8 +1250,8 @@
       : state.mode === 'live' ? 'Terhubung Sheets'
       : 'Mode Demo (Lokal)';
 
-    return `
-      <section class="screen">
+       return `
+      <section class="screen screen-profil">
         <div class="profile-hero3">
           ${renderCoinMascot()}
           <div class="avatar-ring" data-action="avatar-tap">
