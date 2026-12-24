@@ -2454,7 +2454,95 @@ body:has(.screen-profil) *:has(> .nav-item){
 body:has(.screen-profil) #fab-add{
   animation:fabPulse 2.2s ease-in-out infinite alternate;
 }
+
 @keyframes fabPulse{
   from{transform:scale(1)}
   to{transform:scale(1.07)}
+}
+/* ===== BINTANG JALAN DI DALAM TIAP KARTU ===== */
+.screen-profil .profile-hero3,
+.screen-profil .mini-stat,
+.screen-profil .profile-tile,
+.screen-profil .periode-card,
+.screen-profil .tips-hero{
+  position:relative;
+  overflow:hidden;
+}
+/* Lapisan bintang bergerak di dalam kartu */
+.screen-profil .mini-stat::before,
+.screen-profil .profile-tile::before,
+.screen-profil .periode-card::before,
+.screen-profil .tips-hero::before{
+  content:"";
+  position:absolute;
+  inset:-130px 0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14px 20px,#fff,transparent),
+    radial-gradient(1px 1px at 52px 58px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 92px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 128px 84px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 160px 44px,#fbcfe8,transparent),
+    radial-gradient(1px 1px at 36px 108px,#fff,transparent),
+    radial-gradient(1px 1px at 108px 122px,#ddd6fe,transparent),
+    radial-gradient(1.5px 1.5px at 185px 105px,#fff,transparent);
+  background-size:200px 140px;
+  animation:cardStarsFall 9s linear infinite, starsTwinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes cardStarsFall{
+  from{transform:translateY(-140px)}
+  to{transform:translateY(0)}
+}
+/* Bintang jatuh di tiap kartu, gantian waktunya */
+.screen-profil .mini-stat::after,
+.screen-profil .profile-tile::after,
+.screen-profil .periode-card::after,
+.screen-profil .tips-hero::after{
+  content:"";
+  position:absolute;
+  top:14%;right:-35%;
+  width:74px;height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:1;
+  background:linear-gradient(90deg,transparent,#fff);
+  filter:drop-shadow(0 0 6px #e879f9);
+  opacity:0;
+  animation:cardShoot 8s ease-in infinite;
+}
+@keyframes cardShoot{
+  0%,78%{transform:translate(0,0) rotate(-24deg);opacity:0}
+  82%{opacity:1}
+  94%,100%{transform:translate(-300px,132px) rotate(-24deg);opacity:0}
+}
+/* Beda-beda jeda biar nggak barengan semua */
+.screen-profil .mini-stat:nth-child(1)::after{animation-delay:1s}
+.screen-profil .mini-stat:nth-child(2)::after{animation-delay:4.5s}
+.screen-profil .mini-stat:nth-child(3)::after{animation-delay:2.8s}
+.screen-profil .profile-tile:nth-child(1)::after{animation-delay:.5s}
+.screen-profil .profile-tile:nth-child(2)::after{animation-delay:5.2s}
+.screen-profil .profile-tile:nth-child(3)::after{animation-delay:3.4s}
+.screen-profil .profile-tile:nth-child(4)::after{animation-delay:6.6s}
+.screen-profil .periode-card::after{animation-delay:2s}
+.screen-profil .tips-hero::after{animation-delay:5.8s}
+/* Kecepatan bintang beda tipis tiap kartu */
+.screen-profil .profile-tile:nth-child(2)::before{animation-duration:11s,2.8s}
+.screen-profil .profile-tile:nth-child(3)::before{animation-duration:8s,2.1s}
+.screen-profil .profile-tile:nth-child(4)::before{animation-duration:10s,2.6s}
+.screen-profil .mini-stat::before{animation-duration:7s,2s}
+/* Isi kartu tetap di atas bintang */
+.screen-profil .mini-stat > *,
+.screen-profil .profile-tile > *,
+.screen-profil .periode-card > *,
+.screen-profil .tips-hero > *{
+  position:relative;
+  z-index:2;
+}
+/* Koin diturunkan sedikit */
+.screen-profil .profile-hero3 .coin-mascot{
+  margin-top:22px !important;
+  position:relative;
+  top:6px;
+  z-index:3;
 }
