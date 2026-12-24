@@ -2175,3 +2175,57 @@ body {
   from{opacity:.35}
   to{opacity:1}
 }
+/* ===== KARTU PROFIL GALAXY ===== */
+.screen-profil .profile-hero3,
+.screen-profil .mini-stat,
+.screen-profil .profile-tile,
+.screen-profil .periode-card,
+.screen-profil .tips-hero{
+  background:
+    radial-gradient(1.5px 1.5px at 25px 35px,#fff,transparent),
+    radial-gradient(1px 1px at 120px 70px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 210px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 70px 130px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 260px 120px,#fbcfe8,transparent),
+    radial-gradient(ellipse 90% 80% at 15% 0%,rgba(217,70,239,.45),transparent 60%),
+    radial-gradient(ellipse 80% 70% at 95% 100%,rgba(59,130,246,.40),transparent 60%),
+    linear-gradient(135deg,#3b1470 0%,#24104d 55%,#150830 100%) !important;
+  background-size:300px 180px,300px 180px,300px 180px,300px 180px,300px 180px,100% 100%,100% 100%,100% 100%;
+  border:1px solid rgba(196,181,253,.35) !important;
+  box-shadow:0 10px 30px rgba(124,58,237,.35);
+  color:#fff !important;
+  animation:cardStars 24s linear infinite;
+}
+.screen-profil .profile-tile:nth-child(2){
+  background:
+    radial-gradient(1.5px 1.5px at 40px 40px,#fff,transparent),
+    radial-gradient(1px 1px at 170px 90px,#ddd6fe,transparent),
+    radial-gradient(ellipse 90% 80% at 90% 0%,rgba(168,85,247,.55),transparent 60%),
+    linear-gradient(135deg,#4c1d95,#1e1b4b) !important;
+  background-size:280px 170px,280px 170px,100% 100%,100% 100%;
+}
+.screen-profil .profile-tile:nth-child(3){
+  background:
+    radial-gradient(1.5px 1.5px at 60px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 200px 110px,#fbcfe8,transparent),
+    radial-gradient(ellipse 90% 80% at 10% 100%,rgba(124,58,237,.55),transparent 60%),
+    linear-gradient(135deg,#581c87,#170a38) !important;
+  background-size:280px 170px,280px 170px,100% 100%,100% 100%;
+}
+.screen-profil .profile-tile:nth-child(4){
+  background:
+    radial-gradient(2px 2px at 35px 80px,#fff,transparent),
+    radial-gradient(1px 1px at 190px 35px,#bfdbfe,transparent),
+    radial-gradient(ellipse 90% 80% at 95% 90%,rgba(217,70,239,.45),transparent 60%),
+    linear-gradient(135deg,#3b0764,#1e1040) !important;
+  background-size:280px 170px,280px 170px,100% 100%,100% 100%;
+}
+.screen-profil .profile-sub,
+.screen-profil .profile-tile__sub,
+.screen-profil .mini-stat__lbl{
+  color:rgba(237,233,255,.75) !important;
+}
+@keyframes cardStars{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 180px,0 180px,0 180px,0 180px,0 180px,0 0,0 0,0 0}
+}
