@@ -2382,3 +2382,79 @@ body:has(.screen-profil){
   color:rgba(237,233,255,.75);
   text-shadow:0 0 12px rgba(217,70,239,.8);
 }
+/* ===== BINTANG BERGERAK + LEBIH HIDUP ===== */
+/* Lapisan bintang utama: jalan turun terus + kelap-kelip */
+.screen-profil::after{
+  inset:-70% 0 !important;
+  animation:starsFall 16s linear infinite, starsTwinkle 2.2s ease-in-out infinite alternate !important;
+  will-change:transform,opacity;
+}
+@keyframes starsFall{
+  from{transform:translateY(-250px)}
+  to{transform:translateY(0)}
+}
+@keyframes starsTwinkle{
+  from{opacity:.55}
+  to{opacity:1}
+}
+/* Kabut nebula melayang lebih terasa */
+.screen-profil::before{
+  animation:fogAlive 10s ease-in-out infinite alternate !important;
+  will-change:transform,opacity;
+}
+@keyframes fogAlive{
+  from{transform:translate(-4%,-2%) scale(1) rotate(-2deg);opacity:.65}
+  to{transform:translate(4%,3%) scale(1.12) rotate(2deg);opacity:1}
+}
+/* Bintang di kartu-kartu jalan lebih cepat */
+.screen-profil .profile-hero3,
+.screen-profil .mini-stat,
+.screen-profil .profile-tile,
+.screen-profil .periode-card,
+.screen-profil .tips-hero{
+  animation:galaxyFinal 11s linear infinite !important;
+}
+/* Bintang di bar bawah jalan menyamping */
+body:has(.screen-profil) *:has(> .nav-item){
+  animation:navStars 9s linear infinite !important;
+}
+@keyframes navStars{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:400px 0,400px 0,400px 0,400px 0,400px 0,400px 0,0 0,0 0,0 0}
+}
+/* Bintang jatuh di kartu profil atas */
+.screen-profil .profile-hero3::after{
+  content:"";
+  position:absolute;
+  top:12%;right:-30%;
+  width:110px;height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fff);
+  filter:drop-shadow(0 0 6px #e879f9);
+  transform:rotate(-24deg);
+  opacity:0;
+  animation:shootingStar 5.5s ease-in infinite;
+  z-index:2;
+}
+@keyframes shootingStar{
+  0%,72%{transform:translate(0,0) rotate(-24deg);opacity:0}
+  76%{opacity:1}
+  88%,100%{transform:translate(-420px,185px) rotate(-24deg);opacity:0}
+}
+/* Halo foto berdenyut */
+.screen-profil .avatar-ring{
+  animation:avatarPulse 2.6s ease-in-out infinite alternate;
+}
+@keyframes avatarPulse{
+  from{box-shadow:0 0 0 3px rgba(216,180,254,.75),0 0 16px 4px rgba(217,70,239,.50),0 0 36px 10px rgba(124,58,237,.35)}
+  to{box-shadow:0 0 0 3px rgba(245,208,254,1),0 0 28px 9px rgba(217,70,239,.85),0 0 60px 20px rgba(124,58,237,.60)}
+}
+/* Tombol + tengah berdenyut juga */
+body:has(.screen-profil) #fab-add{
+  animation:fabPulse 2.2s ease-in-out infinite alternate;
+}
+@keyframes fabPulse{
+  from{transform:scale(1)}
+  to{transform:scale(1.07)}
+}
