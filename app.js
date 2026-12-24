@@ -1341,6 +1341,7 @@
           <button type="button" class="icon-circle-btn" data-action="back-anggaran" aria-label="Kembali">${ICONS.chevLeft}</button>
           <h1 class="page-title" style="flex:1;">Riwayat Periode</h1>
         </header>
+        <button type="button" data-action="reset-periode" style="width:100%;margin:12px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.12);color:#ff7a7a;font-weight:700;">Reset Periode</button>
         ${groups.length === 0 ? `<div class="empty-state"><div style="font-weight:700;color:#fff;">Belum ada periode</div></div>` :
         groups.map((g, i) => `
           <button type="button" class="budget-row" data-periode-key="${escapeHtml(g.key)}" style="width:100%;text-align:left;${i === 0 ? 'border:1px solid rgba(198,244,50,.5);' : ''}">
@@ -2127,6 +2128,17 @@
         else if (act === 'clear-cat-filter') { state.txCategoryFilter = ''; renderCurrent(); }
         else if (act === 'budget-menu') openBudgetMenuSheet();
         else if (act === 'open-periode') { state.tab = 'riwayat-periode'; renderCurrent(); appContent.scrollTop = 0; }
+      else if (act === 'reset-periode') {
+  if (confirm('Mulai periode baru? Budget reset, data lama tetap aman.')) {
+    apiPost('mulaiUlangPeriode', {})
+      .then((hasil) => {
+        state.periodeAktif = hasil.periodeAktif;
+        alert('Mulai Periode ' + hasil.periodeAktif);
+        location.reload();
+      })
+      .catch((e) => alert(e.message));
+  }
+}
         else if (act === 'back-anggaran') switchTab('anggaran');
         else if (act === 'back-riwayat') { state.tab = 'riwayat-periode'; renderCurrent(); appContent.scrollTop = 0; }
         else if (act === 'add-budget') openBudgetModal();
