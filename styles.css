@@ -2555,3 +2555,77 @@ body:has(.screen-profil) #fab-add{
   opacity:.45 !important;
   filter:blur(22px) !important;
 }
+/* ===== BINTANG DI LATAR BELAKANG, WARNA TETAP ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-70% 0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 22px 34px,#fff,transparent),
+    radial-gradient(1px 1px at 78px 96px,#d9f99d,transparent),
+    radial-gradient(2px 2px at 140px 52px,#fff,transparent),
+    radial-gradient(1px 1px at 196px 150px,#e5e7eb,transparent),
+    radial-gradient(1.5px 1.5px at 252px 78px,#bef264,transparent),
+    radial-gradient(1px 1px at 310px 190px,#fff,transparent),
+    radial-gradient(1px 1px at 52px 220px,#d9f99d,transparent),
+    radial-gradient(1.5px 1.5px at 168px 262px,#fff,transparent),
+    radial-gradient(1px 1px at 286px 300px,#e5e7eb,transparent),
+    radial-gradient(1px 1px at 112px 330px,#fff,transparent);
+  background-size:340px 360px;
+  animation:bgStarsFall 22s linear infinite, starsTwinkle 3s ease-in-out infinite alternate;
+}
+@keyframes bgStarsFall{
+  from{transform:translateY(-360px)}
+  to{transform:translateY(0)}
+}
+/* Bintang jatuh sesekali, hijau lime */
+body::after{
+  content:"";
+  position:fixed;
+  top:8%;right:-25%;
+  width:100px;height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(90deg,transparent,#ecfccb);
+  filter:drop-shadow(0 0 6px #a3e635);
+  opacity:0;
+  animation:bgShoot 9s ease-in infinite;
+}
+@keyframes bgShoot{
+  0%,80%{transform:translate(0,0) rotate(-24deg);opacity:0}
+  84%{opacity:1}
+  95%,100%{transform:translate(-430px,190px) rotate(-24deg);opacity:0}
+}
+/* Isi aplikasi tetap di atas bintang */
+.screen{position:relative;z-index:1}
+/* Bintang jatuh latar, lebih kelihatan */
+body::after{
+  z-index:2 !important;
+  top:10% !important;
+  right:0 !important;
+  width:120px !important;
+  animation:bgShoot2 6s ease-in infinite !important;
+}
+@keyframes bgShoot2{
+  0%,68%{transform:translate(140px,0) rotate(-24deg);opacity:0}
+  72%{opacity:1}
+  86%,100%{transform:translate(-105vw,46vh) rotate(-24deg);opacity:0}
+}
+/* Bintang jatuh kedua, gantian */
+html::after{
+  content:"";
+  position:fixed;
+  top:38%;right:0;
+  width:84px;height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:2;
+  background:linear-gradient(90deg,transparent,#fff);
+  filter:drop-shadow(0 0 6px #a3e635);
+  opacity:0;
+  animation:bgShoot2 8.5s ease-in infinite;
+  animation-delay:3.2s;
+}
