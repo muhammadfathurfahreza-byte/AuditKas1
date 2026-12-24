@@ -67,10 +67,7 @@
     user: '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>',
     bell: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
     eye: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
-    eyeOff: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
-    filter: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>',
-    dots: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>',
-    search: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+c
     chevRight: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
     chevLeft: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
     arrowDownLeft: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M16 17H7V8"/></svg>',
@@ -1167,11 +1164,16 @@
 
     return `
       <section class="screen">
-        <header class="page-header">
+               <header class="page-header">
           <h1 class="page-title">Anggaran</h1>
-          <button type="button" class="icon-circle-btn" data-action="budget-menu" aria-label="Menu anggaran">
-            ${ICONS.dots}
-          </button>
+          <div class="header-actions">
+            <button type="button" class="icon-circle-btn" data-action="open-periode" aria-label="Riwayat periode" style="color:var(--lime);border-color:rgba(198,244,50,.45);">
+              ${ICONS.calendar}
+            </button>
+            <button type="button" class="icon-circle-btn" data-action="budget-menu" aria-label="Menu anggaran">
+              ${ICONS.dots}
+            </button>
+          </div>
         </header>
 
         <!-- Hero Budget Summary -->
@@ -1305,6 +1307,89 @@
         <div class="profile-footer">AuditKas v2.0.0<br/>Personal Finance • ${escapeHtml(state.settings.userName)}</div>
       </section>
     `;
+  }
+     // ===== RIWAYAT PERIODE =====
+  function getPeriodeGroups() {
+    const map = new Map();
+    state.transaksi.forEach((tx) => {
+      const key = String(tx.periode ?? tx.bulan ?? String(tx.tanggal || '').slice(0, 7));
+      if (!map.has(key)) map.set(key, { key, list: [], masuk: 0, keluar: 0, min: tx.tanggal, max: tx.tanggal });
+      const g = map.get(key);
+      g.list.push(tx);
+      if (tx.tipe === 'Pemasukan') g.masuk += Number(tx.nominal) || 0;
+      else g.keluar += Number(tx.nominal) || 0;
+      if (tx.tanggal < g.min) g.min = tx.tanggal;
+      if (tx.tanggal > g.max) g.max = tx.tanggal;
+    });
+    return Array.from(map.values()).sort((a, b) => String(b.max).localeCompare(String(a.max)));
+  }
+  function periodeLabel(g) {
+    const f = (ymd) => { const [y, m, d] = String(ymd).split('-').map(Number); return `${d} ${MONTH_SHORT[m - 1]} ${y}`; };
+    return /^\d+$/.test(g.key) ? `Periode ${g.key}` : formatMonthLabel(g.key);
+  }
+  function periodeRange(g) {
+    const f = (ymd) => { const [y, m, d] = String(ymd).split('-').map(Number); return `${d} ${MONTH_SHORT[m - 1]} ${y}`; };
+    return `${f(g.min)} - ${f(g.max)}`;
+  }
+  function renderRiwayatPeriode() {
+    const groups = getPeriodeGroups();
+    const aktifKey = String(state.periodeAktif ?? '');
+    return `
+      <section class="screen">
+        <header class="page-header">
+          <button type="button" class="icon-circle-btn" data-action="back-anggaran" aria-label="Kembali">${ICONS.chevLeft}</button>
+          <h1 class="page-title" style="flex:1;">Riwayat Periode</h1>
+        </header>
+        ${groups.length === 0 ? `<div class="empty-state"><div style="font-weight:700;color:#fff;">Belum ada periode</div></div>` :
+        groups.map((g, i) => `
+          <button type="button" class="budget-row" data-periode-key="${escapeHtml(g.key)}" style="width:100%;text-align:left;${i === 0 ? 'border:1px solid rgba(198,244,50,.5);' : ''}">
+            <div class="budget-row__content">
+              <div class="budget-row__top">
+                <div>
+                  <div class="budget-row__name">${periodeLabel(g)} ${i === 0 ? '<span class="badge-periode">BERJALAN</span>' : ''}</div>
+                  <div class="budget-row__sub">${periodeRange(g)} • ${g.list.length} transaksi</div>
+                </div>
+                <span style="color:var(--text-secondary);">${ICONS.chevRight}</span>
+              </div>
+              <div class="budget-row__sub" style="margin-top:6px;">
+                <span style="color:var(--lime);">↗ ${formatRp(g.masuk)}</span>
+                &nbsp; <span style="color:#f87171;">↓ ${formatRp(g.keluar)}</span>
+                &nbsp; Sisa <strong style="color:#fff;">${formatRp(g.masuk - g.keluar)}</strong>
+              </div>
+            </div>
+          </button>`).join('')}
+      </section>`;
+  }
+  function renderDetailPeriode() {
+    const g = getPeriodeGroups().find((x) => x.key === String(state.periodeDetail));
+    if (!g) return `<section class="screen"><div class="empty-state">Periode tidak ditemukan.</div></section>`;
+    const list = g.list.slice().sort((a, b) => `${b.tanggal} ${b.jam}`.localeCompare(`${a.tanggal} ${a.jam}`));
+    return `
+      <section class="screen">
+        <header class="page-header">
+          <button type="button" class="icon-circle-btn" data-action="back-riwayat" aria-label="Kembali">${ICONS.chevLeft}</button>
+          <h1 class="page-title" style="flex:1;">${periodeLabel(g)}</h1>
+        </header>
+        <div class="card periode-card">
+          <div class="mini-stat__lbl">${periodeRange(g)}</div>
+          <div class="periode-split" style="margin-top:8px;">
+            <div><div class="mini-stat__lbl">↗ Pemasukan</div><div class="periode-val" style="color:var(--lime)">${formatRp(g.masuk)}</div></div>
+            <div><div class="mini-stat__lbl">↓ Pengeluaran</div><div class="periode-val" style="color:#f87171">${formatRp(g.keluar)}</div></div>
+          </div>
+          <div class="section-head" style="margin-top:8px;"><span class="mini-stat__lbl">Sisa</span><strong style="color:var(--lime)">${formatRp(g.masuk - g.keluar)}</strong></div>
+        </div>
+        <div class="tx-list">
+          ${list.map((tx) => { const isInc = tx.tipe === 'Pemasukan'; return `
+            <button type="button" class="tx-row" data-tx-detail="${escapeHtml(tx.id || 'row_' + tx.rowNumber)}">
+              ${renderCategoryBadge(tx.kategori, true)}
+              <div class="tx-info">
+                <div class="tx-title">${escapeHtml(tx.deskripsi || tx.kategori)}</div>
+                <div class="tx-meta">${escapeHtml(tx.kategori)} • ${formatDateHeading(tx.tanggal)}</div>
+              </div>
+              <div class="tx-amount ${isInc ? 'is-income' : 'is-expense'}">${isInc ? '+ ' : '- '}${formatRp(tx.nominal)}</div>
+            </button>`; }).join('')}
+        </div>
+      </section>`;
   }
   // ===================================================================
   // BOTTOM SHEETS (MODALS)
@@ -2005,7 +2090,9 @@
 
     if (state.tab === 'beranda') appContent.innerHTML = renderBeranda();
     else if (state.tab === 'transaksi') appContent.innerHTML = renderTransaksi();
-    else if (state.tab === 'anggaran') appContent.innerHTML = renderAnggaran();
+    else if (state.tab === 'anggaran') appContent.innerHTML = renderAnggaran();     
+    else if (state.tab === 'riwayat-periode') appContent.innerHTML = renderRiwayatPeriode();    
+    else if (state.tab === 'detail-periode') appContent.innerHTML = renderDetailPeriode();
     else appContent.innerHTML = renderProfil();
 
     bindScreenEvents();
@@ -2038,6 +2125,9 @@
         else if (act === 'open-tx-filter') openFilterSheet();
         else if (act === 'clear-cat-filter') { state.txCategoryFilter = ''; renderCurrent(); }
         else if (act === 'budget-menu') openBudgetMenuSheet();
+        else if (act === 'open-periode') { state.tab = 'riwayat-periode'; renderCurrent(); appContent.scrollTop = 0; }
+        else if (act === 'back-anggaran') switchTab('anggaran');
+        else if (act === 'back-riwayat') { state.tab = 'riwayat-periode'; renderCurrent(); appContent.scrollTop = 0; }
         else if (act === 'add-budget') openBudgetModal();
         else if (act === 'toggle-all-budget') {
           if (state.budgetRaw.length > 5) {
@@ -2149,7 +2239,15 @@
       });
     });
 
-    // Budget row tap
+    appContent.querySelectorAll('[data-periode-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.periodeDetail = el.dataset.periodeKey;
+        state.tab = 'detail-periode';
+        renderCurrent();
+        appContent.scrollTop = 0;
+      });
+    });
+     // Budget row tap
     appContent.querySelectorAll('[data-edit-budget]').forEach((el) => {
       el.addEventListener('click', () => openBudgetModal(el.dataset.editBudget));
     });
