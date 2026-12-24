@@ -2229,3 +2229,156 @@ body {
   from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
   to{background-position:0 180px,0 180px,0 180px,0 180px,0 180px,0 0,0 0,0 0}
 }
+/* ===== GALAXY FINAL: BINTANG RAPAT + KABUT TIPIS ===== */
+.screen-profil .profile-hero3,
+.screen-profil .mini-stat,
+.screen-profil .profile-tile,
+.screen-profil .profile-tile:nth-child(2),
+.screen-profil .profile-tile:nth-child(3),
+.screen-profil .profile-tile:nth-child(4),
+.screen-profil .periode-card,
+.screen-profil .tips-hero{
+  background:
+    radial-gradient(1.5px 1.5px at 15px 25px,#fff,transparent),
+    radial-gradient(1px 1px at 60px 80px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 110px 40px,#fff,transparent),
+    radial-gradient(1px 1px at 160px 110px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 35px 140px,#fbcfe8,transparent),
+    radial-gradient(1px 1px at 90px 160px,#fff,transparent),
+    radial-gradient(2px 2px at 180px 20px,#ddd6fe,transparent),
+    radial-gradient(1px 1px at 140px 70px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),
+    radial-gradient(1px 1px at 25px 100px,#c4b5fd,transparent),
+    radial-gradient(1px 1px at 75px 15px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 220px 90px,#fde68a,transparent),
+    radial-gradient(ellipse 70% 55% at 18% 8%,rgba(217,70,239,.50),transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 30%,rgba(96,165,250,.42),transparent 65%),
+    radial-gradient(ellipse 75% 55% at 55% 105%,rgba(168,85,247,.48),transparent 65%),
+    radial-gradient(ellipse 45% 35% at 70% 75%,rgba(244,114,182,.28),transparent 70%),
+    linear-gradient(135deg,#341268 0%,#1d0b45 55%,#10062a 100%) !important;
+  background-size:
+    240px 190px,240px 190px,240px 190px,240px 190px,240px 190px,240px 190px,
+    240px 190px,240px 190px,240px 190px,240px 190px,240px 190px,240px 190px,
+    130% 130%,130% 130%,130% 130%,130% 130%,100% 100%;
+  border:1px solid rgba(216,180,254,.45) !important;
+  box-shadow:0 10px 32px rgba(147,51,234,.40), inset 0 0 40px rgba(168,85,247,.18);
+  animation:galaxyFinal 26s linear infinite;
+}
+@keyframes galaxyFinal{
+  from{background-position:
+    0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,
+    0% 0%,100% 20%,50% 100%,80% 80%,0 0}
+  to{background-position:
+    0 190px,0 190px,0 190px,0 190px,0 190px,0 190px,
+    0 190px,0 190px,0 190px,0 190px,0 190px,0 190px,
+    12% 6%,88% 28%,42% 92%,70% 72%,0 0}
+}
+/* Kabut tipis melayang di atas kartu */
+.screen-profil .profile-hero3{position:relative;overflow:hidden}
+.screen-profil .profile-hero3::before{
+  content:"";
+  position:absolute;inset:-30%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 45% 30% at 25% 35%,rgba(232,121,249,.35),transparent 70%),
+    radial-gradient(ellipse 40% 28% at 75% 60%,rgba(147,197,253,.30),transparent 70%),
+    radial-gradient(ellipse 35% 25% at 55% 20%,rgba(196,181,253,.32),transparent 70%);
+  filter:blur(14px);
+  animation:fogDrift 14s ease-in-out infinite alternate;
+}
+@keyframes fogDrift{
+  from{transform:translate(-3%,-2%) rotate(-2deg);opacity:.65}
+  to{transform:translate(3%,3%) rotate(2deg);opacity:1}
+}
+/* Halo kabut galaksi di foto profil */
+.screen-profil .avatar-ring{
+  position:relative;
+  border-radius:50%;
+  box-shadow:
+    0 0 0 3px rgba(216,180,254,.85),
+    0 0 22px 6px rgba(217,70,239,.65),
+    0 0 48px 16px rgba(124,58,237,.45);
+}
+.screen-profil .avatar-ring::after{
+  content:"";
+  position:absolute;inset:-22px;
+  border-radius:50%;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,transparent 52%,rgba(217,70,239,.35) 68%,rgba(96,165,250,.22) 82%,transparent 100%);
+  filter:blur(6px);
+  animation:fogDrift 9s ease-in-out infinite alternate;
+}
+/* ===== GALAXY FULL PROFIL SAMPAI BAWAH ===== */
+body:has(.screen-profil){
+  background:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 90px 120px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 170px 60px,#fff,transparent),
+    radial-gradient(1px 1px at 240px 160px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 50px 210px,#fbcfe8,transparent),
+    radial-gradient(1px 1px at 140px 250px,#fff,transparent),
+    radial-gradient(1px 1px at 290px 40px,#ddd6fe,transparent),
+    radial-gradient(1.5px 1.5px at 310px 220px,#fff,transparent),
+    radial-gradient(ellipse 75% 45% at 15% 5%,rgba(217,70,239,.42),transparent 65%),
+    radial-gradient(ellipse 70% 40% at 90% 35%,rgba(59,130,246,.36),transparent 65%),
+    radial-gradient(ellipse 80% 45% at 45% 75%,rgba(168,85,247,.42),transparent 65%),
+    radial-gradient(ellipse 60% 35% at 85% 100%,rgba(244,114,182,.30),transparent 70%),
+    linear-gradient(180deg,#1c0b40 0%,#12072e 50%,#0a041e 100%) !important;
+  background-size:
+    340px 290px,340px 290px,340px 290px,340px 290px,
+    340px 290px,340px 290px,340px 290px,340px 290px,
+    100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-attachment:fixed;
+  animation:galaxyFull 34s linear infinite;
+}
+@keyframes galaxyFull{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 290px,0 290px,0 290px,0 290px,0 290px,0 290px,0 290px,0 290px,0 0,0 0,0 0,0 0,0 0}
+}
+/* Layar profil transparan biar galaksi belakang tembus */
+.screen-profil{
+  background:transparent !important;
+  border-radius:0;
+  overflow:visible;
+}
+/* Kabut tipis besar melayang sampai bawah */
+.screen-profil::before{
+  inset:-10% -20%;
+  background:
+    radial-gradient(ellipse 45% 22% at 22% 18%,rgba(232,121,249,.34),transparent 70%),
+    radial-gradient(ellipse 42% 20% at 80% 42%,rgba(147,197,253,.28),transparent 70%),
+    radial-gradient(ellipse 48% 24% at 35% 68%,rgba(196,181,253,.32),transparent 70%),
+    radial-gradient(ellipse 40% 20% at 78% 92%,rgba(244,114,182,.28),transparent 70%) !important;
+  background-size:100% 100% !important;
+  filter:blur(18px);
+  opacity:.9;
+  animation:fogDrift 16s ease-in-out infinite alternate;
+}
+.screen-profil::after{
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 50px,#fff,transparent),
+    radial-gradient(1px 1px at 120px 30px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 210px 90px,#fff,transparent),
+    radial-gradient(1px 1px at 70px 160px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 260px 180px,#fbcfe8,transparent),
+    radial-gradient(1px 1px at 160px 220px,#fff,transparent) !important;
+  background-size:300px 260px !important;
+  animation:galaxyDrift 30s linear infinite, galaxyTwinkle 3s ease-in-out infinite alternate;
+}
+/* Kartu agak transparan kayak di foto */
+.screen-profil .profile-hero3,
+.screen-profil .mini-stat,
+.screen-profil .profile-tile,
+.screen-profil .profile-tile:nth-child(2),
+.screen-profil .profile-tile:nth-child(3),
+.screen-profil .profile-tile:nth-child(4),
+.screen-profil .periode-card,
+.screen-profil .tips-hero{
+  background-color:rgba(59,20,112,.55) !important;
+  backdrop-filter:blur(3px);
+}
+.screen-profil .profile-footer{
+  color:rgba(237,233,255,.75);
+  text-shadow:0 0 12px rgba(217,70,239,.8);
+}
