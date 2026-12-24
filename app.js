@@ -420,7 +420,8 @@
     const byCategory = {};
     const byMethod = {};
 
-    state.transaksi.forEach((tx) => {
+       state.transaksi.forEach((tx) => {
+      if (Number(tx.periode ?? 0) !== Number(state.periodeAktif ?? 0)) return;
       const val = Math.round(Number(tx.nominal) || 0);
       const b = tx.bulan || String(tx.tanggal || '').slice(0, 7);
       if (tx.tipe === 'Pemasukan') {
@@ -500,7 +501,8 @@
     let running = 0;
     bucketDefs.forEach((def) => {
       let sum = 0;
-      state.transaksi.forEach((tx) => {
+            state.transaksi.forEach((tx) => {
+        if (Number(tx.periode ?? 0) !== Number(state.periodeAktif ?? 0)) return;
         if (tx.tipe !== 'Pengeluaran') return;
         const b = tx.bulan || String(tx.tanggal || '').slice(0, 7);
         if (b !== bulan) return;
@@ -1322,7 +1324,7 @@
       if (tx.tanggal < g.min) g.min = tx.tanggal;
       if (tx.tanggal > g.max) g.max = tx.tanggal;
     });
-    return Array.from(map.values()).sort((a, b) => String(b.max).localeCompare(String(a.max)));
+       const aktif = String(state.periodeAktif ?? 0);     if (!map.has(aktif)) {       const hariIni = toYMD(new Date());       map.set(aktif, { key: aktif, list: [], masuk: 0, keluar: 0, min: hariIni, max: hariIni });     }     return Array.from(map.values()).sort((a, b) => Number(b.key) - Number(a.key));
   }
   function periodeLabel(g) {
     const f = (ymd) => { const [y, m, d] = String(ymd).split('-').map(Number); return `${d} ${MONTH_SHORT[m - 1]} ${y}`; };
@@ -1344,11 +1346,11 @@
         <button type="button" data-action="reset-periode" style="width:100%;margin:12px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.12);color:#ff7a7a;font-weight:700;">Reset Periode</button>
         ${groups.length === 0 ? `<div class="empty-state"><div style="font-weight:700;color:#fff;">Belum ada periode</div></div>` :
         groups.map((g, i) => `
-          <button type="button" class="budget-row" data-periode-key="${escapeHtml(g.key)}" style="width:100%;text-align:left;${i === 0 ? 'border:1px solid rgba(198,244,50,.5);' : ''}">
+          <button type="button" class="budget-row" data-periode-key="${escapeHtml(g.key)}" style="width:100%;text-align:left;${g.key === aktifKey ? 'border:1px solid rgba(198,244,50,.5);' : ''}">
             <div class="budget-row__content">
               <div class="budget-row__top">
                 <div>
-                  <div class="budget-row__name">${periodeLabel(g)} ${i === 0 ? '<span class="badge-periode">BERJALAN</span>' : ''}</div>
+                  <div class="budget-row__name">${periodeLabel(g)} ${g.key === aktifKey ? '<span class="badge-periode">BERJALAN</span>' : ''}</div>
                   <div class="budget-row__sub">${periodeRange(g)} • ${g.list.length} transaksi</div>
                 </div>
                 <span style="color:var(--text-secondary);">${ICONS.chevRight}</span>
