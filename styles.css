@@ -2125,3 +2125,53 @@ body {
 @keyframes coinWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 @keyframes coinLeg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes coinProp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* ===== GALAXY KHUSUS PROFIL ===== */
+.screen-profil{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(168,85,247,.45), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 90% 25%, rgba(59,130,246,.35), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(217,70,239,.25), transparent 65%),
+    linear-gradient(180deg,#1b1035 0%,#120a2a 45%,#0a0618 100%);
+  border-radius:24px;
+  overflow:hidden;
+}
+.screen-profil::before,
+.screen-profil::after{
+  content:"";
+  position:absolute;
+  inset:-50% 0;
+  pointer-events:none;
+  background-repeat:repeat;
+}
+.screen-profil::before{
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 130px 80px,#e9d5ff,transparent),
+    radial-gradient(2px 2px at 70px 150px,#fff,transparent),
+    radial-gradient(1px 1px at 200px 40px,#bfdbfe,transparent),
+    radial-gradient(1.5px 1.5px at 250px 180px,#fff,transparent),
+    radial-gradient(1px 1px at 40px 220px,#fbcfe8,transparent);
+  background-size:280px 260px;
+  opacity:.9;
+  animation:galaxyDrift 28s linear infinite;
+}
+.screen-profil::after{
+  background-image:
+    radial-gradient(1px 1px at 90px 60px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 180px 140px,#ddd6fe,transparent),
+    radial-gradient(1px 1px at 30px 190px,#fff,transparent),
+    radial-gradient(2px 2px at 230px 90px,#fff,transparent);
+  background-size:260px 240px;
+  animation:galaxyDrift 45s linear infinite reverse, galaxyTwinkle 3s ease-in-out infinite alternate;
+}
+.screen-profil > *{position:relative;z-index:1}
+@keyframes galaxyDrift{
+  from{transform:translateY(0)}
+  to{transform:translateY(260px)}
+}
+@keyframes galaxyTwinkle{
+  from{opacity:.35}
+  to{opacity:1}
+}
