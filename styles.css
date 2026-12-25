@@ -2907,3 +2907,20 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   top:auto!important;
 }
 #fab-add .coin-mascot{margin:0 auto!important}
+/* Koin duduk di slot tengah nav */
+.bottom-nav .nav-fab-slot{
+  flex:1!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+#fab-add{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  top:auto!important;
+  transform:translateY(-16px)!important;
+  margin:0 auto!important;
+}
