@@ -2924,3 +2924,7 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   transform:translateY(-16px)!important;
   margin:0 auto!important;
 }
+/* Kaki koin napak garis bawah + pas tengah */
+.bottom-nav .nav-item{flex:1 1 0!important}
+.bottom-nav .nav-fab-slot{flex:1 1 0!important}
+#fab-add{transform:translateY(24px)!important}
