@@ -503,7 +503,7 @@
       const [, mm, dd] = tgl.split('-').map(Number);
       return { label: `${dd} ${MONTH_SHORT[mm - 1]}`, masuk: runMasuk, keluar: runKeluar, value: runKeluar };
     });
-    if (buckets.length === 1) buckets.unshift({ label: 'Mulai', masuk: 0, keluar: 0, value: 0 });
+    if (buckets.length === 0) buckets.push(       { label: 'Mulai', masuk: 0, keluar: 0, value: 0 },       { label: 'Hari ini', masuk: 0, keluar: 0, value: 0 }     );     if (buckets.length === 1) buckets.unshift({ label: 'Mulai', masuk: 0, keluar: 0, value: 0 });
 
     // Donut: 3 teratas + sisanya digabung ke Lainnya (tidak dobel)
     const sortedCats = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
