@@ -2816,3 +2816,27 @@ body::before{
   background:#0b0f1a!important;
 }
 #fab-add{bottom:calc(34px + env(safe-area-inset-bottom))!important}
+/* Ratakan tepi atas nav */
+.bottom-nav,nav.bottom-nav,.tab-bar{
+  clip-path:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+  border-radius:0!important;
+  border-top:1px solid rgba(255,255,255,.08)!important;
+}
+.bottom-nav::before,.bottom-nav::after,
+nav.bottom-nav::before,nav.bottom-nav::after,
+.tab-bar::before,.tab-bar::after{
+  display:none!important;
+  content:none!important;
+}
+/* Nav & tombol + di tengah kolom aplikasi */
+.bottom-nav,nav.bottom-nav,.tab-bar{
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(430px,100%)!important;
+}
+#fab-add{
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+}
