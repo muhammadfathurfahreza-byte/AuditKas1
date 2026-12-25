@@ -428,13 +428,15 @@
         totalAllIncome += val;
         if (b === bulan) monthIncome += val;
         if (b === prevBulan) prevIncome += val;
-           } else {
+        } else {
         totalAllExpense += val;
         byCategory[tx.kategori] = (byCategory[tx.kategori] || 0) + val;
         if (b === bulan) {
           monthExpense += val;
           byMethod[tx.metode] = (byMethod[tx.metode] || 0) + val;
         }
+        if (b === prevBulan) prevExpense += val;
+      }
     });
 
     const totalSaldo = totalAllIncome - totalAllExpense;
