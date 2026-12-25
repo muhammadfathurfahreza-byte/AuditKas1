@@ -2858,5 +2858,5 @@ body::before{
 /* Naikkan nav di atas tombol sistem */
 .bottom-nav{
   height:auto !important;
-  padding-bottom:calc(env(safe-area-inset-bottom) + 11px) !important;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 8px) !important;
 }
