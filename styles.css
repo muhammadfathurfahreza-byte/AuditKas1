@@ -2807,3 +2807,12 @@ body::before{
 .donut-center__val{animation:donutVal 2s ease both}
 .legend-bar i{animation:barIn 2.6s cubic-bezier(.16,.84,.3,1) both}
 .donut-seg{transition:stroke-width 1s ease,opacity 1s ease}
+/* Nav nempel penuh, tidak ada celah */
+.bottom-nav,nav.bottom-nav,.tab-bar{
+  left:0!important;right:0!important;
+  bottom:0!important;
+  border-radius:22px 22px 0 0!important;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  background:#0b0f1a!important;
+}
+#fab-add{bottom:calc(34px + env(safe-area-inset-bottom))!important}
