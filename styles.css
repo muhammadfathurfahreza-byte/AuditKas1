@@ -2784,147 +2784,53 @@ body::before{
 .donut-center__val{animation:donutVal 1.2s ease both}
 .legend-bar i{animation:barIn 1.6s cubic-bezier(.22,.61,.21,1) both}
 .donut-seg{transition:stroke-width .6s ease,opacity .6s ease}
-/* Nav bawah jangan tenggelam */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  position:fixed!important;
-  left:12px;right:12px;
-  bottom:calc(12px + env(safe-area-inset-bottom))!important;
-  z-index:999!important;
+/* ===== Nav kosong + koin tengah (final) ===== */
+.bottom-nav{
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  border-top:none !important;
+  border-radius:0 !important;
+  align-items:end !important;
+  padding:8px 10px calc(var(--safe-bottom) + 10px) !important;
 }
+.bottom-nav .nav-label{text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
+.nav-fab-slot{align-items:flex-end !important}
 #fab-add{
-  position:fixed!important;
-  bottom:calc(44px + env(safe-area-inset-bottom))!important;
-  z-index:1000!important;
-}
-#app-content{padding-bottom:140px!important}
-/* Animasi super pelan */
-.cf-line{animation:cfDraw 4s cubic-bezier(.16,.84,.3,1) both}
-.cf-line--delay{animation-delay:.8s}
-.cf-flow{animation:cfFlow 6s linear infinite}
-.cf-dot{animation:cfDot 5s ease-in-out infinite}
-.cf-pulse{animation:cfPulse 4s ease-in-out infinite}
-.donut-wrap svg{animation:donutIn 3s cubic-bezier(.16,.84,.3,1) both}
-.donut-center__val{animation:donutVal 2s ease both}
-.legend-bar i{animation:barIn 2.6s cubic-bezier(.16,.84,.3,1) both}
-.donut-seg{transition:stroke-width 1s ease,opacity 1s ease}
-/* Nav nempel penuh, tidak ada celah */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  left:0!important;right:0!important;
-  bottom:0!important;
-  border-radius:22px 22px 0 0!important;
-  padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;
-  background:#0b0f1a!important;
-}
-#fab-add{bottom:calc(34px + env(safe-area-inset-bottom))!important}
-/* Ratakan tepi atas nav */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  clip-path:none!important;
-  -webkit-mask:none!important;
-  mask:none!important;
-  border-radius:0!important;
-  border-top:1px solid rgba(255,255,255,.08)!important;
-}
-.bottom-nav::before,.bottom-nav::after,
-nav.bottom-nav::before,nav.bottom-nav::after,
-.tab-bar::before,.tab-bar::after{
-  display:none!important;
-  content:none!important;
-}
-/* Nav & tombol + di tengah kolom aplikasi */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  left:50%!important;right:auto!important;
-  transform:translateX(-50%)!important;
-  width:min(430px,100%)!important;
-}
-#fab-add{
-  left:50%!important;right:auto!important;
-  transform:translateX(-50%)!important;
-}
-/* Nav transparan menyatu latar */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  background:linear-gradient(to top,rgba(5,8,16,.96) 55%,rgba(5,8,16,0))!important;
-  border-top:none!important;
-  box-shadow:none!important;
-  padding-top:26px!important;
-}
-#fab-add{
-  background:transparent!important;
-  box-shadow:none!important;
-  border:none!important;
-  width:72px!important;height:78px!important;
-  bottom:calc(30px + env(safe-area-inset-bottom))!important;
-  display:flex;align-items:center;justify-content:center;
-  overflow:visible!important;
-}
-#fab-add .coin-mascot{width:66px;pointer-events:none}
-#fab-add .coin-mascot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(198,244,50,.35))}
-#fab-add:active .coin-mascot{transform:scale(.9)}
-#fab-add .coin-mascot{transition:transform .25s ease}
-/* Nav benar-benar kosong + koin pas tengah */
-.bottom-nav,nav.bottom-nav,.tab-bar{
-  background:transparent!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-  box-shadow:none!important;
-  border-top:none!important;
-}
-.bottom-nav .nav-item span,.tab-bar .nav-item span{
-  text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);
-}
-#fab-add{
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  margin:0!important;
-}
-/* Koin dipaksa pas tengah layar */
-#fab-add{
-  position:fixed!important;
-  left:50vw!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  margin-left:0!important;
-  margin-right:0!important;
-}
-/* Koin pas tengah aplikasi, bukan tengah layar */
-#fab-add{
-  position:absolute!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  margin:0!important;
+  position:relative !important;
+  top:0 !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  animation:none !important;
+  width:68px !important;
+  height:76px !important;
+  margin:0 !important;
+  padding:0 0 2px !important;
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  overflow:visible !important;
 }
 #fab-add .coin-mascot{
-  margin:0!important;
-  transform:none;
+  position:static !important;
+  top:auto !important;
+  right:auto !important;
+  width:62px !important;
+  height:62px !important;
+  margin:0 !important;
+  pointer-events:none;
 }
-#fab-add .coin-mascot svg{margin:0!important}
-/* Koin naik + tengah manual */
-#fab-add{
-  left:calc(50% - 36px)!important;
-  transform:none!important;
-  bottom:14px!important;
-  top:auto!important;
+#fab-add .coin-mascot svg{
+  width:100%;height:100%;display:block;overflow:visible;
+  filter:drop-shadow(0 6px 14px rgba(198,244,50,.35));
 }
-#fab-add .coin-mascot{margin:0 auto!important}
-/* Koin duduk di slot tengah nav */
-.bottom-nav .nav-fab-slot{
-  flex:1!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  overflow:visible!important;
+#fab-add:active .coin-mascot{transform:scale(.9)}
+#fab-add .coin-mascot{transition:transform .25s ease}
+@media (min-width:520px){
+  .bottom-nav{border-radius:0 !important}
 }
-#fab-add{
-  position:static!important;
-  left:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  top:auto!important;
-  transform:translateY(-16px)!important;
-  margin:0 auto!important;
-}
-/* Kaki koin napak garis bawah + pas tengah */
-.bottom-nav .nav-item{flex:1 1 0!important}
-.bottom-nav .nav-fab-slot{flex:1 1 0!important}
-#fab-add{transform:translateY(24px)!important}
