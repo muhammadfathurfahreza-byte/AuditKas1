@@ -2877,3 +2877,12 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   transform:translateX(-50%)!important;
   margin:0!important;
 }
+/* Koin dipaksa pas tengah layar */
+#fab-add{
+  position:fixed!important;
+  left:50vw!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
