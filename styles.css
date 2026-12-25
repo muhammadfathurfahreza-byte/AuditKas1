@@ -2840,3 +2840,23 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
 }
+/* Nav transparan menyatu latar */
+.bottom-nav,nav.bottom-nav,.tab-bar{
+  background:linear-gradient(to top,rgba(5,8,16,.96) 55%,rgba(5,8,16,0))!important;
+  border-top:none!important;
+  box-shadow:none!important;
+  padding-top:26px!important;
+}
+#fab-add{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:none!important;
+  width:72px!important;height:78px!important;
+  bottom:calc(30px + env(safe-area-inset-bottom))!important;
+  display:flex;align-items:center;justify-content:center;
+  overflow:visible!important;
+}
+#fab-add .coin-mascot{width:66px;pointer-events:none}
+#fab-add .coin-mascot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(198,244,50,.35))}
+#fab-add:active .coin-mascot{transform:scale(.9)}
+#fab-add .coin-mascot{transition:transform .25s ease}
