@@ -2855,3 +2855,8 @@ body::before{
     max-width:none !important;
   }
 }
+/* Naikkan nav di atas tombol sistem */
+.bottom-nav{
+  height:auto !important;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 36px) !important;
+}
