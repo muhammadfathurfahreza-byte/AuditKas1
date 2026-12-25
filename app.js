@@ -710,6 +710,10 @@
           <path class="cf-line cf-line--delay" d="${lineKeluar}" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
           <circle class="cf-pulse" cx="${pMasuk[activeIdx].x}" cy="${pMasuk[activeIdx].y}" r="5" fill="#c6f432" />
           <circle cx="${ap.x}" cy="${ap.y}" r="4.5" fill="#fff" stroke="#a78bfa" stroke-width="2" />
+          <path class="cf-flow" d="${lineKeluar}" fill="none" stroke="#e9d5ff" stroke-width="3.4" stroke-linecap="round" opacity="0.85" />
+          <path class="cf-flow" d="${lineMasuk}" fill="none" stroke="#f7fee7" stroke-width="3.4" stroke-linecap="round" opacity="0.8" />
+          ${pKeluar.map((p) => `<circle class="cf-dot" cx="${p.x}" cy="${p.y}" r="3.6" fill="#a78bfa" stroke="#fff" stroke-width="1.2" />`).join('')}
+          ${pMasuk.map((p) => `<circle class="cf-dot" cx="${p.x}" cy="${p.y}" r="3.6" fill="#c6f432" stroke="#fff" stroke-width="1.2" />`).join('')}
           ${pKeluar.map((p, i) => `<circle data-cf-idx="${i}" cx="${p.x}" cy="${p.y}" r="16" fill="transparent" style="cursor:pointer" />`).join('')}
         </svg>
         <div class="chart-axis">
