@@ -2771,3 +2771,5 @@ body::before{
 @keyframes donutVal{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 .legend-bar i{animation:barIn .8s ease both}
 @keyframes barIn{from{width:0}}
+.cf-flow{stroke-width:1.6;opacity:.45}
+.cf-dot{stroke:none}
