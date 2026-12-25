@@ -2288,6 +2288,10 @@
   // Boot app
   function init() {
     renderNavIcons();
+    const fabBtn = document.getElementById('fab-add');
+    const pasangKoinFab = () => { if (fabBtn) fabBtn.innerHTML = renderCoinMascot(); };
+    pasangKoinFab();
+    setInterval(pasangKoinFab, 60000);
     document.querySelectorAll('.nav-item').forEach((el) => {
       el.addEventListener('click', () => switchTab(el.dataset.tab));
     });
