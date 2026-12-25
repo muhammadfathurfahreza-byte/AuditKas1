@@ -2741,3 +2741,18 @@ body::before{
 }
 .app-content{position:relative;z-index:1}
 .bottom-nav{position:absolute;left:0;right:0;bottom:0;transform:none;z-index:40}
+.cf-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:cfDraw 1.1s ease forwards}
+.cf-line--delay{animation-delay:.25s}
+@keyframes cfDraw{to{stroke-dashoffset:0}}
+.cf-pulse{animation:cfPulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes cfPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.55}}
+.cf-legend{display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--text-secondary);padding:2px 4px 0}
+.cf-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cf-selisih{margin-left:auto;font-weight:800;padding:3px 9px;border-radius:99px}
+.cf-selisih.is-plus{background:rgba(198,244,50,.14);color:var(--lime)}
+.cf-selisih.is-minus{background:rgba(248,113,113,.14);color:#f87171}
+.donut-seg{transition:stroke-width .25s ease,opacity .25s ease}
+.legend-item{cursor:pointer;flex-wrap:wrap}
+.legend-item.is-active .legend-name{color:#fff;font-weight:700}
+.legend-bar{flex-basis:100%;height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin:4px 0 2px 18px;overflow:hidden}
+.legend-bar i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
