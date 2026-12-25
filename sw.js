@@ -1,8 +1,8 @@
-const CACHE_NAME = 'auditkas-shell-v2';
+const CACHE_NAME = 'auditkas-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './style.css',
+  './styles.css',
   './app.js',
   './manifest.json',
   './assets/icon-192.png',
