@@ -1845,7 +1845,7 @@
         <div class="empty-state">
           <div class="empty-state__icon">✅</div>
           <div style="font-weight:700;color:#fff;">Semua budget aman!</div>
-          <div style="font-size:12.5px;">Belum ada kategori yang mencapai 80% bulan ${formatMonthLabel(state.selectedMonth)}.</div>
+          <div style="font-size:12.5px;">Belum ada kategori yang mencapai 80% di periode ini.</div>
         </div>
       ` : m.alerts.map((a) => `
         <div class="tx-row" style="cursor:default;">
