@@ -2899,3 +2899,11 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   transform:none;
 }
 #fab-add .coin-mascot svg{margin:0!important}
+/* Koin naik + tengah manual */
+#fab-add{
+  left:calc(50% - 36px)!important;
+  transform:none!important;
+  bottom:14px!important;
+  top:auto!important;
+}
+#fab-add .coin-mascot{margin:0 auto!important}
