@@ -2797,3 +2797,13 @@ body::before{
   z-index:1000!important;
 }
 #app-content{padding-bottom:140px!important}
+/* Animasi super pelan */
+.cf-line{animation:cfDraw 4s cubic-bezier(.16,.84,.3,1) both}
+.cf-line--delay{animation-delay:.8s}
+.cf-flow{animation:cfFlow 6s linear infinite}
+.cf-dot{animation:cfDot 5s ease-in-out infinite}
+.cf-pulse{animation:cfPulse 4s ease-in-out infinite}
+.donut-wrap svg{animation:donutIn 3s cubic-bezier(.16,.84,.3,1) both}
+.donut-center__val{animation:donutVal 2s ease both}
+.legend-bar i{animation:barIn 2.6s cubic-bezier(.16,.84,.3,1) both}
+.donut-seg{transition:stroke-width 1s ease,opacity 1s ease}
