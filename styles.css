@@ -2756,3 +2756,18 @@ body::before{
 .legend-item.is-active .legend-name{color:#fff;font-weight:700}
 .legend-bar{flex-basis:100%;height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin:4px 0 2px 18px;overflow:hidden}
 .legend-bar i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+/* Arus Kas & Donat v2 */
+.chart-tooltip{transform:translate(-50%,30px);z-index:3}
+.cf-legend{flex-wrap:wrap;row-gap:4px}
+.cf-line{filter:drop-shadow(0 0 6px rgba(198,244,50,.55))}
+.cf-line--delay{filter:drop-shadow(0 0 6px rgba(167,139,250,.65))}
+.cf-dot{animation:cfDot 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes cfDot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:1}}
+.cf-flow{stroke-dasharray:2 10;animation:cfFlow 1.2s linear infinite}
+@keyframes cfFlow{to{stroke-dashoffset:-24}}
+.donut-wrap svg{animation:donutIn .9s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 0 14px rgba(198,244,50,.18))}
+@keyframes donutIn{from{transform:rotate(-120deg) scale(.8);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.donut-center__val{animation:donutVal .6s ease both}
+@keyframes donutVal{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.legend-bar i{animation:barIn .8s ease both}
+@keyframes barIn{from{width:0}}
