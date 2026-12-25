@@ -2886,3 +2886,16 @@ nav.bottom-nav::before,nav.bottom-nav::after,
   margin-left:0!important;
   margin-right:0!important;
 }
+/* Koin pas tengah aplikasi, bukan tengah layar */
+#fab-add{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;
+}
+#fab-add .coin-mascot{
+  margin:0!important;
+  transform:none;
+}
+#fab-add .coin-mascot svg{margin:0!important}
