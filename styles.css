@@ -161,7 +161,7 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 440px;
-  min-height: 100dvh;
+  height: 100dvh;
   background:
     radial-gradient(circle at 92% 4%, rgba(139, 92, 246, 0.14), transparent 36%),
     radial-gradient(circle at 6% 96%, rgba(198, 244, 50, 0.08), transparent 32%),
@@ -189,6 +189,7 @@ body {
 
 .app-content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding: calc(var(--safe-top) + 18px) 18px calc(var(--nav-height) + var(--safe-bottom) + 28px);
@@ -2739,4 +2740,4 @@ body::before{
   animation:bgShoot2 6.5s ease-in infinite;
 }
 .app-content{position:relative;z-index:1}
-.bottom-nav{position:relative;z-index:2}
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;transform:none;z-index:40}
