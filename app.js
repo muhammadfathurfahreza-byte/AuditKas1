@@ -487,47 +487,32 @@
     const totalBudgetSpent = budgetItems.reduce((s, x) => s + x.terpakai, 0);
     const budgetPct = totalBudget > 0 ? Math.round((totalBudgetSpent / totalBudget) * 100) : 0;
 
-    // Weekly / bucket cashflow points for curved chart (7 points across the month)
-    const buckets = [];
-    const bucketDefs = [
-      { label: 'M1', sub: '1-4', start: 1, end: 4 },
-      { label: 'M2', sub: '5-9', start: 5, end: 9 },
-      { label: 'M3', sub: '10-14', start: 10, end: 14 },
-      { label: 'M4', sub: '15-19', start: 15, end: 19 },
-      { label: 'M5', sub: '20-23', start: 20, end: 23 },
-      { label: 'M6', sub: '24-27', start: 24, end: 27 },
-      { label: 'M7', sub: `28-${daysInMonth}`, start: 28, end: daysInMonth },
-    ];
-    let running = 0;
-    bucketDefs.forEach((def) => {
-      let sum = 0;
-            state.transaksi.forEach((tx) => {
-        if (Number(tx.periode ?? 0) !== Number(state.periodeAktif ?? 0)) return;
-        if (tx.tipe !== 'Pengeluaran') return;
-        const b = tx.bulan || String(tx.tanggal || '').slice(0, 7);
-        if (b !== bulan) return;
-        const day = Number(String(tx.tanggal).slice(8, 10));
-        if (day >= def.start && day <= def.end) sum += Math.round(Number(tx.nominal) || 0);
-      });
-      running += sum;
-      buckets.push({
-        label: def.label,
-        sub: def.sub,
-        value: running, // cumulative spending curve looks super smooth & intuitive
-        delta: sum,
-      });
+     // Arus kas kumulatif per tanggal dalam periode aktif
+    const tglMap = new Map();
+    state.transaksi.forEach((tx) => {
+      if (Number(tx.periode ?? 0) !== Number(state.periodeAktif ?? 0)) return;
+      if (!tglMap.has(tx.tanggal)) tglMap.set(tx.tanggal, { masuk: 0, keluar: 0 });
+      const g = tglMap.get(tx.tanggal);
+      if (tx.tipe === 'Pemasukan') g.masuk += Math.round(Number(tx.nominal) || 0);
+      else g.keluar += Math.round(Number(tx.nominal) || 0);
     });
+    let runMasuk = 0, runKeluar = 0;
+    const buckets = Array.from(tglMap.keys()).sort().map((tgl) => {
+      const g = tglMap.get(tgl);
+      runMasuk += g.masuk; runKeluar += g.keluar;
+      const [, mm, dd] = tgl.split('-').map(Number);
+      return { label: `${dd} ${MONTH_SHORT[mm - 1]}`, masuk: runMasuk, keluar: runKeluar, value: runKeluar };
+    });
+    if (buckets.length === 1) buckets.unshift({ label: 'Mulai', masuk: 0, keluar: 0, value: 0 });
 
-    // Top categories for donut
+    // Donut: 3 teratas + sisanya digabung ke Lainnya (tidak dobel)
     const sortedCats = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
-    const donutData = [];
-    let otherSum = 0;
-    sortedCats.forEach(([k, v], i) => {
-      if (i < 3) donutData.push({ name: k, value: v, color: DONUT_COLORS[i] });
-      else otherSum += v;
-    });
+    const donutData = sortedCats.slice(0, 3).map(([k, v], i) => ({ name: k, value: v, color: DONUT_COLORS[i] }));
+    const otherSum = sortedCats.slice(3).reduce((s, [, v]) => s + v, 0);
     if (otherSum > 0) {
-      donutData.push({ name: 'Lainnya', value: otherSum, color: DONUT_COLORS[3] });
+      const lain = donutData.find((d) => d.name === 'Lainnya');
+      if (lain) lain.value += otherSum;
+      else donutData.push({ name: 'Lainnya', value: otherSum, color: DONUT_COLORS[3] });
     }
 
     const alerts = budgetItems.filter((b) => b.persentase >= 80);
@@ -679,114 +664,91 @@
   }
 
   function renderCashflowChart(buckets) {
-    const W = 340;
-    const H = 128;
-    const padX = 14;
-    const padTop = 34;
-    const padBot = 12;
-    const chartW = W - padX * 2;
-    const chartH = H - padTop - padBot;
-
-    const maxVal = Math.max(100000, ...buckets.map((b) => b.value));
-    const points = buckets.map((b, i) => ({
-      x: padX + (i / Math.max(1, buckets.length - 1)) * chartW,
-      y: padTop + chartH - (b.value / maxVal) * chartH,
-      ...b,
+    const W = 340, H = 128, padX = 14, padTop = 40, padBot = 12;
+    const chartW = W - padX * 2, chartH = H - padTop - padBot;
+    const maxVal = Math.max(100000, ...buckets.map((b) => Math.max(b.masuk, b.keluar)));
+    const pts = (key) => buckets.map((b, i) => ({
+      x: padX + (buckets.length === 1 ? chartW / 2 : (i / (buckets.length - 1)) * chartW),
+      y: padTop + chartH - (b[key] / maxVal) * chartH, ...b,
     }));
-
-    // Smooth cubic bezier path
-    let linePath = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-    for (let i = 1; i < points.length; i++) {
-      const p0 = points[i - 1];
-      const p1 = points[i];
-      const cx = (p0.x + p1.x) / 2;
-      linePath += ` C ${cx.toFixed(1)} ${p0.y.toFixed(1)}, ${cx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
-    }
-    const last = points[points.length - 1];
-    const areaPath = `${linePath} L ${last.x.toFixed(1)} ${H - padBot} L ${points[0].x.toFixed(1)} ${H - padBot} Z`;
-
-    const activeIdx = state.activeCashflowIdx !== null && state.activeCashflowIdx < points.length
-      ? state.activeCashflowIdx
-      : Math.max(0, points.findIndex((p, idx) => idx === points.length - 1 || p.value === last.value));
-    const ap = points[activeIdx];
-    const tooltipLeftPct = Math.max(16, Math.min(84, (ap.x / W) * 100));
-
+    const smooth = (p) => {
+      let d = `M ${p[0].x.toFixed(1)} ${p[0].y.toFixed(1)}`;
+      for (let i = 1; i < p.length; i++) {
+        const cx = (p[i - 1].x + p[i].x) / 2;
+        d += ` C ${cx.toFixed(1)} ${p[i - 1].y.toFixed(1)}, ${cx.toFixed(1)} ${p[i].y.toFixed(1)}, ${p[i].x.toFixed(1)} ${p[i].y.toFixed(1)}`;
+      }
+      return d;
+    };
+    const pMasuk = pts('masuk'), pKeluar = pts('keluar');
+    const lineMasuk = smooth(pMasuk), lineKeluar = smooth(pKeluar);
+    const area = `${lineKeluar} L ${pKeluar[pKeluar.length - 1].x} ${H - padBot} L ${pKeluar[0].x} ${H - padBot} Z`;
+    const activeIdx = state.activeCashflowIdx !== null && state.activeCashflowIdx < buckets.length
+      ? state.activeCashflowIdx : buckets.length - 1;
+    const ap = pKeluar[activeIdx], ab = buckets[activeIdx];
+    const selisih = ab.masuk - ab.keluar;
+    const tipLeft = Math.max(20, Math.min(80, (ap.x / W) * 100));
+    const step = Math.max(1, Math.ceil(buckets.length / 5));
     return `
       <div class="chart-wrap">
-        <div class="chart-tooltip" style="left:${tooltipLeftPct}%">
-          ${state.hideBalance ? 'Rp •••' : formatRpShort(ap.value)}
+        <div class="cf-legend">
+          <span><i style="background:#c6f432"></i>Masuk ${state.hideBalance ? '•••' : formatRpShort(ab.masuk)}</span>
+          <span><i style="background:#a78bfa"></i>Keluar ${state.hideBalance ? '•••' : formatRpShort(ab.keluar)}</span>
+          <span class="cf-selisih ${selisih >= 0 ? 'is-plus' : 'is-minus'}">${selisih >= 0 ? '+' : '-'}${state.hideBalance ? '•••' : formatRpShort(Math.abs(selisih))}</span>
         </div>
-        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Grafik arus kas pengeluaran">
+        <div class="chart-tooltip" style="left:${tipLeft}%">${ab.label}</div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
           <defs>
             <linearGradient id="cashAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c6f432" stop-opacity="0.34" />
-              <stop offset="85%" stop-color="#c6f432" stop-opacity="0.02" />
-              <stop offset="100%" stop-color="#c6f432" stop-opacity="0" />
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
             </linearGradient>
-            <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
-          <path d="${areaPath}" fill="url(#cashAreaGrad)" />
-          <line x1="${ap.x.toFixed(1)}" y1="${ap.y.toFixed(1)}" x2="${ap.x.toFixed(1)}" y2="${H - padBot}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3" stroke-width="1.2" />
-          <path d="${linePath}" fill="none" stroke="#c6f432" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${ap.x.toFixed(1)}" cy="${ap.y.toFixed(1)}" r="7" fill="rgba(198,244,50,0.22)" />
-          <circle cx="${ap.x.toFixed(1)}" cy="${ap.y.toFixed(1)}" r="4" fill="#ffffff" stroke="#c6f432" stroke-width="2" filter="url(#dotGlow)" />
-          ${points.map((p, i) => `<circle data-cf-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="transparent" style="cursor:pointer;" />`).join('')}
+          <path d="${area}" fill="url(#cashAreaGrad)" />
+          <line x1="${ap.x}" y1="${padTop - 8}" x2="${ap.x}" y2="${H - padBot}" stroke="rgba(255,255,255,0.25)" stroke-dasharray="3 3" />
+          <path class="cf-line" d="${lineMasuk}" fill="none" stroke="#c6f432" stroke-width="2.6" stroke-linecap="round" />
+          <path class="cf-line cf-line--delay" d="${lineKeluar}" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
+          <circle class="cf-pulse" cx="${pMasuk[activeIdx].x}" cy="${pMasuk[activeIdx].y}" r="5" fill="#c6f432" />
+          <circle cx="${ap.x}" cy="${ap.y}" r="4.5" fill="#fff" stroke="#a78bfa" stroke-width="2" />
+          ${pKeluar.map((p, i) => `<circle data-cf-idx="${i}" cx="${p.x}" cy="${p.y}" r="16" fill="transparent" style="cursor:pointer" />`).join('')}
         </svg>
         <div class="chart-axis">
-          ${points.map((p, i) => `
-            <button type="button" class="chart-axis__tick ${i === activeIdx ? 'is-active' : ''}" data-cf-idx="${i}">
-              <span>${p.label}</span>
-              <span>${p.sub}</span>
-            </button>
-          `).join('')}
+          ${buckets.map((b, i) => (i % step === 0 || i === buckets.length - 1) ? `
+            <button type="button" class="chart-axis__tick ${i === activeIdx ? 'is-active' : ''}" data-cf-idx="${i}"><span>${b.label}</span></button>` : '').join('')}
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
-  function renderDonutChart(donutData, totalExpense, bulan) {
-    const size = 142;
-    const stroke = 17;
-    const r = (size - stroke) / 2;
-    const c = 2 * Math.PI * r;
-    const shortMon = MONTH_SHORT[Number(bulan.slice(5, 7)) - 1];
-
+  function renderDonutChart(donutData, totalExpense) {
+    const size = 142, stroke = 17, r = (size - stroke) / 2, c = 2 * Math.PI * r;
+    const sel = state.donutSel != null ? donutData[state.donutSel] : null;
     let arcs = '';
     if (totalExpense <= 0 || donutData.length === 0) {
-      arcs = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="${stroke}" />`;
+      arcs = `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="${stroke}" />`;
     } else {
       let offset = 0;
       const gap = donutData.length > 1 ? 4 : 0;
-      arcs = donutData
-        .map((seg) => {
-          const frac = seg.value / totalExpense;
-          const len = Math.max(2, frac * c - gap);
-          const dash = `${len.toFixed(2)} ${(c - len).toFixed(2)}`;
-          const el = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="${stroke}" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" stroke-linecap="butt" transform="rotate(-90 ${size / 2} ${size / 2})" />`;
-          offset += frac * c;
-          return el;
-        })
-        .join('');
+      arcs = donutData.map((seg, i) => {
+        const frac = seg.value / totalExpense;
+        const len = Math.max(2, frac * c - gap);
+        const w = sel && state.donutSel === i ? stroke + 6 : stroke;
+        const op = sel && state.donutSel !== i ? 0.35 : 1;
+        const el = `<circle class="donut-seg" data-donut-idx="${i}" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="${w}" opacity="${op}" stroke-dasharray="${len.toFixed(2)} ${(c-len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})" style="cursor:pointer" />`;
+        offset += frac * c;
+        return el;
+      }).join('');
     }
-
+    const pct = sel && totalExpense > 0 ? Math.round((sel.value / totalExpense) * 100) : 0;
     return `
       <div class="donut-wrap">
         <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-          <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}" />
+          <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}" />
           ${arcs}
         </svg>
         <div class="donut-center">
-          <div class="donut-center__val">${state.hideBalance ? '•••' : formatRpShort(totalExpense)}</div>
-          <div class="donut-center__sub">Total ${shortMon}</div>
+          <div class="donut-center__val">${state.hideBalance ? '•••' : formatRpShort(sel ? sel.value : totalExpense)}</div>
+          <div class="donut-center__sub">${sel ? `${escapeHtml(sel.name)} • ${pct}%` : `Total Periode ${state.periodeAktif ?? 0}`}</div>
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
   function renderRadialGauge(pct) {
@@ -1005,7 +967,7 @@
           <div class="section-head">
             <h2 class="section-title">Arus Kas</h2>
             <button type="button" class="section-link is-muted" data-action="pick-month">
-              <span>${formatMonthLabel(state.selectedMonth)}</span>
+              <span>Periode ${state.periodeAktif ?? 0}</span>
               ${ICONS.chevRight}
             </button>
           </div>
@@ -1021,19 +983,22 @@
             <button type="button" class="section-link" data-action="see-all-expense">Lihat Semua</button>
           </div>
           <div class="card donut-card" style="margin-top:10px;">
-            ${renderDonutChart(m.donutData, m.monthExpense, state.selectedMonth)}
+            ${renderDonutChart(m.donutData, m.monthExpense)}
             <div class="donut-legend">
               ${m.donutData.length === 0 ? `
                 <div style="font-size:12.5px;color:var(--text-secondary);">Belum ada pengeluaran bulan ${formatMonthLabel(state.selectedMonth)}.</div>
-              ` : m.donutData.map((d) => `
-                <div class="legend-item">
+                           ` : m.donutData.map((d, i) => {
+                const pct = m.monthExpense > 0 ? Math.round((d.value / m.monthExpense) * 100) : 0;
+                return `
+                <div class="legend-item ${state.donutSel === i ? 'is-active' : ''}" data-donut-idx="${i}">
                   <div class="legend-item__left">
                     <span class="legend-dot" style="background:${d.color};box-shadow:0 0 8px ${d.color}66;"></span>
-                    <span class="legend-name">${escapeHtml(d.name)}</span>
+                    <span class="legend-name">${escapeHtml(d.name)} <small style="opacity:.6">${pct}%</small></span>
                   </div>
                   <span class="legend-val">${state.hideBalance ? '•••' : formatRpShort(d.value)}</span>
-                </div>
-              `).join('')}
+                  <div class="legend-bar"><i style="width:${pct}%;background:${d.color}"></i></div>
+                </div>`;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -2220,14 +2185,14 @@
       });
     });
 
-    // Cashflow interactive points
-    appContent.querySelectorAll('[data-cf-idx]').forEach((el) => {
+       // Donut interactive segments
+    appContent.querySelectorAll('[data-donut-idx]').forEach((el) => {
       el.addEventListener('click', () => {
-        state.activeCashflowIdx = Number(el.dataset.cfIdx);
+        const i = Number(el.dataset.donutIdx);
+        state.donutSel = state.donutSel === i ? null : i;
         renderCurrent();
       });
     });
-
     // Transaction filter chips
     appContent.querySelectorAll('[data-tx-filter]').forEach((el) => {
       el.addEventListener('click', () => {
