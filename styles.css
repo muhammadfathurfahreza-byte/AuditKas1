@@ -2860,3 +2860,20 @@ nav.bottom-nav::before,nav.bottom-nav::after,
 #fab-add .coin-mascot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(198,244,50,.35))}
 #fab-add:active .coin-mascot{transform:scale(.9)}
 #fab-add .coin-mascot{transition:transform .25s ease}
+/* Nav benar-benar kosong + koin pas tengah */
+.bottom-nav,nav.bottom-nav,.tab-bar{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+  border-top:none!important;
+}
+.bottom-nav .nav-item span,.tab-bar .nav-item span{
+  text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);
+}
+#fab-add{
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;
+}
