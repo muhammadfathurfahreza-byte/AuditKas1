@@ -664,6 +664,7 @@
   }
 
   function renderCashflowChart(buckets) {
+      if (!buckets || buckets.length === 0) buckets = [{ label: 'Mulai', masuk: 0, keluar: 0 }, { label: 'Hari ini', masuk: 0, keluar: 0 }];
     const W = 340, H = 128, padX = 14, padTop = 40, padBot = 12;
     const chartW = W - padX * 2, chartH = H - padTop - padBot;
     const maxVal = Math.max(100000, ...buckets.map((b) => Math.max(b.masuk, b.keluar)));
