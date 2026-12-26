@@ -430,6 +430,39 @@
     }
   }
 
+     async function tanyaAI() {
+    const input = document.getElementById('ai-ask-input');
+    const btn = document.getElementById('ai-ask-btn');
+    const jawab = document.getElementById('ai-answer');
+    if (!input || !btn || !jawab) return;
+
+    const pertanyaan = input.value.trim();
+    if (!pertanyaan) {
+      jawab.textContent = 'Ketik dulu pertanyaannya ya.';
+      input.focus();
+      return;
+    }
+    if (!isLiveConfigured()) {
+      jawab.textContent = 'Hubungkan dulu ke Google Sheets di tab Profil ya.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '...';
+    jawab.textContent = 'AI lagi mikir...';
+
+    try {
+      const hasil = await apiPost('tanyaAI', { pertanyaan });
+      jawab.textContent = hasil.jawaban || 'AI tidak ngasih jawaban. Coba lagi ya.';
+      input.value = '';
+    } catch (err) {
+      jawab.textContent = 'Gagal: ' + (err.message || 'tidak bisa menghubungi server.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Tanya';
+    }
+  }
+
    // ===================================================================
   // ANALYTICS / COMPUTATIONS
   // ===================================================================
@@ -1330,6 +1363,11 @@ function renderCoinMascotLama() {
             <div class="tips-card__title">Analisa AI</div>
             <div class="tips-card__text" id="ai-text">Pencet tombolnya, AI bakal baca keuangan periode ini.</div>
             <button type="button" id="ai-btn" data-action="analisa-ai" style="margin-top:10px;padding:8px 14px;border-radius:999px;border:0;background:var(--lime,#c6f432);color:#111;font-weight:700;">✨ Analisa Periode Ini</button>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <input id="ai-ask-input" type="text" maxlength="300" placeholder="Tanya: kopi periode ini habis berapa?" style="flex:1;min-width:0;padding:10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:13px;" />
+              <button type="button" id="ai-ask-btn" data-action="tanya-ai" style="padding:10px 16px;border-radius:999px;border:0;background:#8b5cf6;color:#fff;font-weight:700;">Tanya</button>
+            </div>
+            <div class="tips-card__text" id="ai-answer" style="margin-top:10px;"></div>
           </div>
         </div>
       </section>
@@ -2243,6 +2281,7 @@ function renderCoinMascotLama() {
         }
         else if (act === 'open-audit-insight') openAuditInsightSheet();
         else if (act === 'analisa-ai') analisaAI();
+        else if (act === 'tanya-ai') tanyaAI();
         else if (act === 'export-csv') exportCsv();
         else if (act === 'open-guide') openGuideSheet();
         else if (act === 'toggle-key-vis') {
@@ -2332,6 +2371,15 @@ function renderCoinMascotLama() {
       searchInput.addEventListener('input', () => {
         state.txSearch = searchInput.value;
         renderCurrent();
+      });
+    }
+         const askInput = appContent.querySelector('#ai-ask-input');
+    if (askInput) {
+      askInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          tanyaAI();
+        }
       });
     }
 
