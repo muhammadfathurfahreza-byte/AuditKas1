@@ -912,9 +912,13 @@
           </defs>
           <g class="coin-leg coin-leg-l"><path d="M48 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="43" cy="121" rx="12" ry="6" fill="#fff"/><path d="M32 121h22" stroke="#84cc16" stroke-width="4"/></g>
           <g class="coin-leg coin-leg-r"><path d="M74 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="79" cy="121" rx="12" ry="6" fill="#fff"/><path d="M68 121h22" stroke="#84cc16" stroke-width="4"/></g>
-          <circle cx="61" cy="62" r="43" fill="url(#coinBody)" stroke="#84cc16" stroke-width="5"/>
+          <ellipse cx="61" cy="124" rx="36" ry="7" fill="#000" opacity=".30"/>
+          <circle cx="61" cy="62" r="43" fill="url(#coinBody)" stroke="#65a30d" stroke-width="5"/>
+          <path d="M28 90a40 40 0 0 0 66 0" fill="none" stroke="#3f6212" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+          <path d="M96 34a43 43 0 0 1 8 34" fill="none" stroke="#ecfccb" stroke-width="4" stroke-linecap="round" opacity=".85"/>
           <circle cx="61" cy="62" r="34" fill="none" stroke="#65a30d" stroke-width="3" stroke-dasharray="3 6" opacity=".65"/>
-          <ellipse cx="42" cy="36" rx="16" ry="9" fill="#fff" opacity=".55" transform="rotate(-24 42 36)"/>
+          <ellipse cx="42" cy="36" rx="17" ry="10" fill="#fff" opacity=".80" transform="rotate(-24 42 36)"/>
+          <circle cx="35" cy="30" r="4" fill="#fff" opacity=".95"/>
           ${mata}
           <circle cx="36" cy="62" r="6" fill="#fda4af" opacity=".8"/>
           <circle cx="86" cy="62" r="6" fill="#fda4af" opacity=".8"/>
