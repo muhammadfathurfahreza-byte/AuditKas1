@@ -405,7 +405,32 @@
     }
   }
 
-  // ===================================================================
+   async function analisaAI() {
+    const btn = document.getElementById('ai-btn');
+    const teks = document.getElementById('ai-text');
+    if (!btn || !teks) return;
+
+    if (!isLiveConfigured()) {
+      teks.textContent = 'Hubungkan dulu ke Google Sheets di tab Profil ya.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Menganalisa...';
+    teks.textContent = 'AI lagi baca keuangan periode ini, tunggu sebentar...';
+
+    try {
+      const hasil = await apiPost('analisaAI', {});
+      teks.textContent = hasil.analisa || 'AI tidak ngasih hasil. Coba lagi ya.';
+    } catch (err) {
+      teks.textContent = 'Gagal: ' + (err.message || 'tidak bisa menghubungi server.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ Analisa Lagi';
+    }
+  }
+
+   // ===================================================================
   // ANALYTICS / COMPUTATIONS
   // ===================================================================
 
@@ -1275,6 +1300,14 @@
           </div>
           <span style="color:var(--text-secondary);">${ICONS.chevRight}</span>
         </button>
+                <div class="tips-card" id="ai-card">
+          <div class="tips-card__icon">${ICONS.sparkle}</div>
+          <div class="tips-card__body">
+            <div class="tips-card__title">Analisa AI</div>
+            <div class="tips-card__text" id="ai-text">Pencet tombolnya, AI bakal baca keuangan periode ini.</div>
+            <button type="button" id="ai-btn" data-action="analisa-ai" style="margin-top:10px;padding:8px 14px;border-radius:999px;border:0;background:var(--lime,#c6f432);color:#111;font-weight:700;">✨ Analisa Periode Ini</button>
+          </div>
+        </div>
       </section>
     `;
   }
@@ -2185,6 +2218,7 @@
           }
         }
         else if (act === 'open-audit-insight') openAuditInsightSheet();
+        else if (act === 'analisa-ai') analisaAI();
         else if (act === 'export-csv') exportCsv();
         else if (act === 'open-guide') openGuideSheet();
         else if (act === 'toggle-key-vis') {
