@@ -2943,5 +2943,5 @@ body::before{
 .zzz span:nth-child(3){animation-delay:1.4s}
 @keyframes zzzNaik{0%{opacity:0;transform:translate(0,6px) rotate(-8deg) scale(.6)}25%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(14px,-34px) rotate(10deg) scale(1.1)}}
 /* ===== Geser Zzz ke kepala koin ===== */
-.zzz{top:5%;right:10%}
-#fab-add .zzz{top:-50px;right:10%}
+.zzz{top:5%;right:-29%}
+#fab-add .zzz{top:-14px;right:7%}
