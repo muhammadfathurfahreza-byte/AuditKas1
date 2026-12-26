@@ -902,6 +902,7 @@
       <div class="coin-mascot coin-${gaya}" data-action="coin-tap" aria-hidden="true">
         <svg viewBox="0 0 122 132">
            ${latar}
+            <defs>
             <radialGradient id="coinBody" cx="35%" cy="28%" r="80%">
               <stop offset="0%" stop-color="#f7fee7"/>
               <stop offset="35%" stop-color="#d9f99d"/>
