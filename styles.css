@@ -2883,3 +2883,14 @@ body::before{
 .coin-star-a{animation:coinTwinkle 1.4s ease-in-out infinite alternate}
 .coin-star-b{animation:coinTwinkle 2s ease-in-out infinite alternate-reverse}
 @keyframes coinTwinkle{from{opacity:.25;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:scale(1.15) rotate(8deg)}}
+/* ===== Koin lebih besar biar detailnya keluar ===== */
+.profile-hero3 .coin-mascot{
+  width:108px !important;
+  height:108px !important;
+  top:-42px !important;
+  right:0 !important;
+}
+.tips-hero .coin-mascot{
+  width:98px !important;
+  height:98px !important;
+}
