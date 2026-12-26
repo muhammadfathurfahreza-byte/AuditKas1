@@ -910,6 +910,7 @@
               <stop offset="100%" stop-color="#65a30d"/>
             </radialGradient>
           </defs>
+          ${gaya === 'tidur' ? '<rect x="6" y="26" width="110" height="88" rx="30" fill="#6366f1" stroke="#a5b4fc" stroke-width="4"/><rect x="16" y="36" width="90" height="68" rx="24" fill="none" stroke="#c7d2fe" stroke-width="3" opacity=".55"/><circle cx="18" cy="38" r="7" fill="#818cf8"/><circle cx="104" cy="38" r="7" fill="#818cf8"/><circle cx="18" cy="102" r="7" fill="#818cf8"/><circle cx="104" cy="102" r="7" fill="#818cf8"/>' : ''}
           <g class="coin-leg coin-leg-l"><path d="M48 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="43" cy="121" rx="12" ry="6" fill="#fff"/><path d="M32 121h22" stroke="#84cc16" stroke-width="4"/></g>
           <g class="coin-leg coin-leg-r"><path d="M74 104v13" stroke="#365314" stroke-width="7" stroke-linecap="round"/><ellipse cx="79" cy="121" rx="12" ry="6" fill="#fff"/><path d="M68 121h22" stroke="#84cc16" stroke-width="4"/></g>
           <ellipse cx="61" cy="124" rx="36" ry="7" fill="#000" opacity=".30"/>
