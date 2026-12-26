@@ -2868,7 +2868,7 @@ body::before{
 @keyframes coinArmL{from{transform:rotate(7deg)}to{transform:rotate(-9deg)}}
 @keyframes coinArmR{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 .coin-tidur .coin-arm-l,.coin-tidur .coin-arm-r{animation-duration:2.6s}
-.coin-malam .coin-arm-r{animation-duration:2s}
+.coin-malam .coin-arm-r{animation:coinYawn 1.6s ease-in-out infinite alternate} @keyframes coinYawn{from{transform:rotate(0deg) translateY(0)}to{transform:rotate(-14deg) translateY(-4px)}} .coin-malam .coin-arm-l{animation-duration:1.6s}
 /* Latar koin: matahari, bulan, awan, bintang */
 .coin-sun{transform-origin:center;transform-box:fill-box;animation:coinSunSpin 14s linear infinite}
 @keyframes coinSunSpin{to{transform:rotate(360deg)}}
