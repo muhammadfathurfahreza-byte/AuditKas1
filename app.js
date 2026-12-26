@@ -828,39 +828,39 @@
            + '<g class="coin-arm coin-arm-l"><path d="M24 72q10 14 24 16" stroke="#65a30d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="89" r="6" fill="#d9f99d"/></g>'
            + '<g class="coin-arm coin-arm-r"><path d="M98 72q-10 14-24 16" stroke="#65a30d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="72" cy="89" r="6" fill="#d9f99d"/></g>'
     }[gaya];
-    const awan = (x, y, s, warna, kelas) =>
-      `<g class="coin-cloud ${kelas}" transform="translate(${x} ${y}) scale(${s})" fill="${warna}">
+      const awan = (x, y, s, warna, kelas) =>
+      `<g transform="translate(${x} ${y}) scale(${s})"><g class="coin-cloud ${kelas}" fill="${warna}">
          <ellipse cx="0" cy="0" rx="13" ry="7"/><ellipse cx="9" cy="-4" rx="10" ry="7"/><ellipse cx="-9" cy="-3" rx="9" ry="6"/>
-       </g>`;
+       </g></g>`;
     const bintang = (x, y, s, kelas) =>
-      `<path class="coin-star ${kelas}" transform="translate(${x} ${y}) scale(${s})" d="M0-7l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#fde68a"/>`;
+      `<g transform="translate(${x} ${y}) scale(${s})"><path class="coin-star ${kelas}" d="M0-7l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#fde68a"/></g>`;
     const bulan = (x, y, s) =>
-      `<g class="coin-moon" transform="translate(${x} ${y}) scale(${s})">
+      `<g transform="translate(${x} ${y}) scale(${s})"><g class="coin-moon">
          <path d="M8-14a16 16 0 1 0 10 26A19 19 0 0 1 8-14z" fill="#c7d2fe"/>
-       </g>`;
+       </g></g>`;
 
     const latar = {
-      pagi: `<g class="coin-sun"><circle cx="26" cy="26" r="15" fill="#facc15"/>
+      pagi: `<g class="coin-sun"><circle cx="32" cy="32" r="14" fill="#facc15"/>
                <g stroke="#facc15" stroke-width="5" stroke-linecap="round">
-                 <path d="M26 0v7M26 45v7M0 26h7M45 26h7M8 8l5 5M39 39l5 5M44 8l-5 5M13 39l-5 5"/>
+                 <path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/>
                </g></g>`
-            + awan(102, 30, .8, '#ddd6fe', 'coin-cloud-a') + awan(14, 92, .65, '#c4b5fd', 'coin-cloud-b'),
-      siang: `<circle cx="61" cy="58" r="52" fill="#38bdf8" opacity=".35"/>`
-            + `<g class="coin-sun"><circle cx="104" cy="20" r="11" fill="#facc15"/>
+            + awan(94, 34, .75, '#ddd6fe', 'coin-cloud-a') + awan(22, 88, .6, '#c4b5fd', 'coin-cloud-b'),
+      siang: `<circle cx="61" cy="58" r="50" fill="#38bdf8" opacity=".35"/>`
+            + `<g class="coin-sun"><circle cx="94" cy="28" r="11" fill="#facc15"/>
                <g stroke="#facc15" stroke-width="4" stroke-linecap="round">
-                 <path d="M104 1v5M104 34v5M85 20h5M118 20h5M91 7l4 4M113 29l4 4M117 7l-4 4M95 29l-4 4"/>
+                 <path d="M94 10v5M94 41v5M76 28h5M107 28h5M81 15l4 4M103 37l4 4M107 15l-4 4M85 37l-4 4"/>
                </g></g>`
-            + awan(20, 34, .85, '#f5f3ff', 'coin-cloud-a') + awan(104, 74, .7, '#ede9fe', 'coin-cloud-b'),
-      sore: `<circle class="coin-sunset" cx="98" cy="34" r="20" fill="#fb923c" opacity=".85"/>`
-           + `<circle cx="98" cy="34" r="28" fill="#f97316" opacity=".22"/>`
-           + awan(22, 30, .8, '#fbcfe8', 'coin-cloud-a') + awan(16, 96, .7, '#c4b5fd', 'coin-cloud-b')
-           + bintang(112, 78, .8, 'coin-star-a'),
-      malam: bulan(102, 26, .95)
-           + bintang(16, 24, .9, 'coin-star-a') + bintang(34, 12, .6, 'coin-star-b')
-           + bintang(112, 72, .7, 'coin-star-b') + bintang(10, 84, .6, 'coin-star-a'),
-      tidur: bulan(106, 22, .75)
-           + bintang(14, 28, .7, 'coin-star-b') + bintang(112, 82, .6, 'coin-star-a')
-           + bintang(18, 96, .5, 'coin-star-b')
+            + awan(28, 36, .8, '#f5f3ff', 'coin-cloud-a') + awan(96, 72, .65, '#ede9fe', 'coin-cloud-b'),
+      sore: `<circle class="coin-sunset" cx="92" cy="36" r="19" fill="#fb923c" opacity=".85"/>`
+           + `<circle cx="92" cy="36" r="26" fill="#f97316" opacity=".22"/>`
+           + awan(30, 32, .75, '#fbcfe8', 'coin-cloud-a') + awan(24, 92, .65, '#c4b5fd', 'coin-cloud-b')
+           + bintang(102, 74, .75, 'coin-star-a'),
+      malam: bulan(94, 30, .9)
+           + bintang(24, 28, .85, 'coin-star-a') + bintang(40, 16, .55, 'coin-star-b')
+           + bintang(102, 70, .65, 'coin-star-b') + bintang(20, 82, .55, 'coin-star-a'),
+      tidur: bulan(96, 28, .75)
+           + bintang(22, 32, .65, 'coin-star-b') + bintang(102, 80, .55, 'coin-star-a')
+           + bintang(26, 94, .5, 'coin-star-b')
     }[gaya];
     const mata = (gaya === 'malam' || gaya === 'tidur')
       ? '<path d="M40 52q6 5 12 0M70 52q6 5 12 0" stroke="#365314" stroke-width="4" fill="none" stroke-linecap="round"/>'
