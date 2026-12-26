@@ -817,7 +817,7 @@
     return 'malam';
   }
 
-  function renderCoinMascot() {
+function renderCoinMascotLama() {
     const jam = new Date().getHours();
     const gaya =
       jam >= 5 && jam < 11 ? 'pagi'
@@ -931,7 +931,25 @@
       </div>`;
   }
 
-  const TIPS_HARIAN = [
+    function renderCoinMascot() {
+    const jam = new Date().getHours();
+    const gaya =
+      jam >= 5 && jam < 11 ? 'pagi'
+      : jam >= 11 && jam < 15 ? 'siang'
+      : jam >= 15 && jam < 19 ? 'sore'
+      : jam >= 19 && jam < 23 ? 'malam'
+      : 'tidur';
+    const zzz = gaya === 'tidur'
+      ? '<div class="zzz"><span>z</span><span>z</span><span>z</span></div>'
+      : '';
+    return `
+      <div class="coin-mascot mascot-wrap pose-${gaya}" data-action="coin-tap" aria-hidden="true">
+        <img src="assets/coin-${gaya}.png" alt="Maskot ${gaya}">
+        <div class="mascot-shadow"></div>
+        ${zzz}
+      </div>`;
+  }
+   const TIPS_HARIAN = [
     'Catat pengeluaran kecil juga ya, biar budget nggak bocor halus.',
     'Sebelum checkout, tunggu 10 menit. Masih pengen? Baru beli.',
     'Sisihkan tabungan di awal periode, bukan dari sisa.',
