@@ -2932,8 +2932,8 @@ body::before{
 /* ===== Perbaikan final: kartu + posisi Zzz ===== */
 .profile-hero3 .coin-mascot{width:100px !important;height:auto !important;aspect-ratio:819/882}
 .tips-hero .coin-mascot{width:90px !important;height:auto !important;aspect-ratio:819/882}
-.zzz{top:2%;left:58%;right:auto}
-#fab-add .zzz{display:block;top:0;left:58%;right:auto}
+.zzz{top:12%;left:42%;right:auto}
+#fab-add .zzz{display:block;top:34%;left:42%;right:auto}
 #fab-add .zzz span:nth-child(1){font-size:11px}
 #fab-add .zzz span:nth-child(2){font-size:15px}
 #fab-add .zzz span:nth-child(3){font-size:20px}
