@@ -2929,3 +2929,16 @@ body::before{
 #fab-add .zzz span:nth-child(1){font-size:11px}
 #fab-add .zzz span:nth-child(2){font-size:15px}
 #fab-add .zzz span:nth-child(3){font-size:20px}
+/* ===== Perbaikan final: kartu + posisi Zzz ===== */
+.profile-hero3 .coin-mascot{width:100px !important;height:auto !important;aspect-ratio:819/882}
+.tips-hero .coin-mascot{width:90px !important;height:auto !important;aspect-ratio:819/882}
+.zzz{top:2%;left:58%;right:auto}
+#fab-add .zzz{display:block;top:0;left:58%;right:auto}
+#fab-add .zzz span:nth-child(1){font-size:11px}
+#fab-add .zzz span:nth-child(2){font-size:15px}
+#fab-add .zzz span:nth-child(3){font-size:20px}
+.zzz span{animation-duration:2.2s}
+.zzz span:nth-child(1){animation-delay:0s}
+.zzz span:nth-child(2){animation-delay:.55s}
+.zzz span:nth-child(3){animation-delay:1.1s}
+@keyframes zzzNaik{0%{opacity:0;transform:translate(0,4px) rotate(-8deg) scale(.6)}25%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(10px,-24px) rotate(10deg) scale(1.1)}}
