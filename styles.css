@@ -2945,3 +2945,7 @@ body::before{
 /* ===== Geser Zzz ke kepala koin ===== */
 .zzz{top:18%;right:-1%}
 #fab-add .zzz{top:-14px;right:-11%}
+/* ===== Kartu normal lagi + Zzz pas di kepala ===== */
+.profile-hero3 .coin-mascot{position:absolute !important;left:6px;right:auto;top:50%;transform:translateY(-50%);width:96px !important;height:96px !important}
+.zzz{top:22%;right:52%}
+#fab-add .zzz{top:auto;bottom:76%;right:30%}
