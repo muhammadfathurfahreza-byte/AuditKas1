@@ -840,25 +840,25 @@
        </g></g>`;
 
     const latar = {
-      pagi: `<g class="coin-sun"><circle cx="32" cy="32" r="14" fill="#facc15"/>
+           pagi: `<g class="coin-sun"><circle cx="28" cy="28" r="14" fill="#facc15"/>
                <g stroke="#facc15" stroke-width="5" stroke-linecap="round">
-                 <path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/>
+                 <path d="M28 4v6M28 46v6M4 28h6M46 28h6M11 11l4 4M41 41l4 4M45 11l-4 4M15 41l-4 4"/>
                </g></g>`
             + awan(94, 34, .75, '#ddd6fe', 'coin-cloud-a') + awan(22, 88, .6, '#c4b5fd', 'coin-cloud-b'),
       siang: `<circle cx="61" cy="58" r="50" fill="#38bdf8" opacity=".35"/>`
-            + `<g class="coin-sun"><circle cx="94" cy="28" r="11" fill="#facc15"/>
+             + `<g class="coin-sun"><circle cx="98" cy="24" r="11" fill="#facc15"/>
                <g stroke="#facc15" stroke-width="4" stroke-linecap="round">
-                 <path d="M94 10v5M94 41v5M76 28h5M107 28h5M81 15l4 4M103 37l4 4M107 15l-4 4M85 37l-4 4"/>
+                 <path d="M98 6v5M98 37v5M80 24h5M111 24h5M85 11l4 4M107 33l4 4M111 11l-4 4M89 33l-4 4"/>
                </g></g>`
             + awan(28, 36, .8, '#f5f3ff', 'coin-cloud-a') + awan(96, 72, .65, '#ede9fe', 'coin-cloud-b'),
-      sore: `<circle class="coin-sunset" cx="92" cy="36" r="19" fill="#fb923c" opacity=".85"/>`
-           + `<circle cx="92" cy="36" r="26" fill="#f97316" opacity=".22"/>`
+      sore: `<circle class="coin-sunset"cx="96" cy="32" r="19" fill="#fb923c" opacity=".85"/>`
+           + `<circlecx="96" cy="32" r="26" fill="#f97316" opacity=".22"/>`
            + awan(30, 32, .75, '#fbcfe8', 'coin-cloud-a') + awan(24, 92, .65, '#c4b5fd', 'coin-cloud-b')
            + bintang(102, 74, .75, 'coin-star-a'),
-      malam: bulan(94, 30, .9)
+      malam: bulan(100, 24, .9)
            + bintang(24, 28, .85, 'coin-star-a') + bintang(40, 16, .55, 'coin-star-b')
            + bintang(102, 70, .65, 'coin-star-b') + bintang(20, 82, .55, 'coin-star-a'),
-      tidur: bulan(96, 28, .75)
+      tidur: bulan(102, 22, .75)
            + bintang(22, 32, .65, 'coin-star-b') + bintang(102, 80, .55, 'coin-star-a')
            + bintang(26, 94, .5, 'coin-star-b')
     }[gaya];
