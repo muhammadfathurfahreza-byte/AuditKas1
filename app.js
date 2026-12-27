@@ -964,7 +964,7 @@ function renderCoinMascotLama() {
       </div>`;
   }
 
-    function renderCoinMascot() {
+     function renderCoinMascot() {
     const jam = new Date().getHours();
     const gaya =
       jam >= 5 && jam < 11 ? 'pagi'
@@ -975,10 +975,19 @@ function renderCoinMascotLama() {
     const zzz = gaya === 'tidur'
       ? '<div class="zzz"><span>z</span><span>z</span><span>z</span></div>'
       : '';
-       return `
+    const isi = gaya === 'sore'
+      ? `<div class="coin-rig">
+           <img class="coin-part part-kaki-kiri" src="assets/coin-sore-kaki-kiri.png" alt="">
+           <img class="coin-part part-kaki-kanan" src="assets/coin-sore-kaki-kanan.png" alt="">
+           <img class="coin-part part-badan" src="assets/coin-sore-badan.png" alt="Maskot sore">
+           <img class="coin-part part-tangan-kiri" src="assets/coin-sore-tangan-kiri.png" alt="">
+           <img class="coin-part part-tangan-kanan" src="assets/coin-sore-tangan-kanan.png" alt="">
+         </div>`
+      : `<img src="assets/coin-${gaya}.png" alt="Maskot ${gaya}">`;
+    return `
       <div class="coin-mascot mascot-wrap pose-${gaya}" data-action="coin-tap" aria-hidden="true">
         <div class="mascot-sun mascot-sun-${gaya}"></div>
-        <img src="assets/coin-${gaya}.png" alt="Maskot ${gaya}">
+        ${isi}
         <div class="mascot-shadow"></div>
         ${zzz}
       </div>`;
