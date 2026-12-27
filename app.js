@@ -975,8 +975,9 @@ function renderCoinMascotLama() {
     const zzz = gaya === 'tidur'
       ? '<div class="zzz"><span>z</span><span>z</span><span>z</span></div>'
       : '';
-    return `
+       return `
       <div class="coin-mascot mascot-wrap pose-${gaya}" data-action="coin-tap" aria-hidden="true">
+        <div class="mascot-sun mascot-sun-${gaya}"></div>
         <img src="assets/coin-${gaya}.png" alt="Maskot ${gaya}">
         <div class="mascot-shadow"></div>
         ${zzz}
