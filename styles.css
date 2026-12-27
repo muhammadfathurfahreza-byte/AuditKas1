@@ -2947,7 +2947,7 @@ body::before{
 .mascot-wrap img { position: relative; z-index: 1; }
 .mascot-sun {
   position: absolute;
-  top: -14%; right: -10%;
+  top: -1%; right: -1%;
   width: 58%; aspect-ratio: 1;
   border-radius: 50%;
   z-index: 0;
