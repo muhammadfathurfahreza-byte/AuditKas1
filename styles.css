@@ -2983,3 +2983,39 @@ body::before{
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-4%) rotate(2deg); }
 }
+/* Maskot berlapis: tangan dan kaki bergerak */
+.coin-rig { position: relative; width: 100%; aspect-ratio: 581 / 700; z-index: 1; }
+.coin-rig .coin-part {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  animation: none;
+}
+.coin-rig .part-tangan-kiri {
+  transform-origin: 15% 57%;
+  animation: tanganTunjuk 1.8s ease-in-out infinite alternate;
+}
+.coin-rig .part-tangan-kanan {
+  transform-origin: 70% 58%;
+  animation: tanganPinggang 2.4s ease-in-out infinite alternate;
+}
+.coin-rig .part-kaki-kiri {
+  transform-origin: 35% 80%;
+  animation: kakiLangkah 0.9s ease-in-out infinite alternate;
+}
+.coin-rig .part-kaki-kanan {
+  transform-origin: 62% 80%;
+  animation: kakiLangkah 0.9s ease-in-out infinite alternate-reverse;
+}
+@keyframes tanganTunjuk {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(7deg); }
+}
+@keyframes tanganPinggang {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-4deg); }
+}
+@keyframes kakiLangkah {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
