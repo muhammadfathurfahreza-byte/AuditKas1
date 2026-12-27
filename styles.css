@@ -2953,7 +2953,7 @@ body::before{
   z-index: 0;
   pointer-events: none;
   background: repeating-conic-gradient(from 0deg,
-    #facc15 0deg 10deg, transparent 10deg 30deg);
+    #fb923c 0deg 10deg, transparent 10deg 30deg);
   -webkit-mask-image: radial-gradient(circle, #000 0 52%, transparent 74%);
           mask-image: radial-gradient(circle, #000 0 52%, transparent 74%);
   animation: mascotSunTurun 7s ease-in-out infinite alternate;
@@ -2962,8 +2962,8 @@ body::before{
   content: "";
   position: absolute; inset: 24%;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fef9c3, #facc15 62%, #eab308);
-  box-shadow: 0 0 18px rgba(250,204,21,.75);
+   background: radial-gradient(circle at 38% 34%, #ffedd5, #fb923c 55%, #ea580c);
+  box-shadow: 0 0 18px rgba(249,115,22,.80);
 }
 .mascot-sun::after {
   content: "";
@@ -2973,7 +2973,6 @@ body::before{
   background: rgba(255,255,255,.92);
   box-shadow: 14px -6px 0 -2px rgba(255,255,255,.92);
 }
-.mascot-sun-sore { filter: hue-rotate(-18deg) saturate(1.15); }
 .mascot-sun-malam, .mascot-sun-tidur { display: none; }
 @keyframes mascotSunTurun {
   from { transform: translateY(0) rotate(0deg); }
