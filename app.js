@@ -965,7 +965,7 @@ function renderCoinMascotLama() {
   }
 
 function renderCoinMascot() {
-    const jam = 8; // sementara buat tes pagi
+   const jam = new Date().getHours();
     const gaya =
       jam >= 5 && jam < 11 ? 'pagi'
       : jam >= 11 && jam < 15 ? 'siang'
