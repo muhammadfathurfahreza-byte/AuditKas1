@@ -977,7 +977,7 @@ function renderCoinMascot() {
       : '';
     const isi = gaya === 'siang'
       ? `<img class="coin-gif" src="assets/coin-siang.gif" alt="Maskot siang">`
-    const isi = gaya === 'sore'
+      : gaya === 'sore'
       ? `<div class="coin-rig">
            <img class="coin-part part-kaki-kiri" src="assets/coin-sore-kaki-kiri.png" alt="">
            <img class="coin-part part-kaki-kanan" src="assets/coin-sore-kaki-kanan.png" alt="">
