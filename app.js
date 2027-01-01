@@ -851,7 +851,7 @@
   }
 
 function renderCoinMascotLama() {
-    const jam = new Date().getHours();
+    const jam = 12;
     const gaya =
       jam >= 5 && jam < 11 ? 'pagi'
       : jam >= 11 && jam < 15 ? 'siang'
@@ -965,7 +965,7 @@ function renderCoinMascotLama() {
   }
 
 function renderCoinMascot() {
-   const jam = new Date().getHours();
+   const jam = 12;
     const gaya =
       jam >= 5 && jam < 11 ? 'pagi'
       : jam >= 11 && jam < 15 ? 'siang'
